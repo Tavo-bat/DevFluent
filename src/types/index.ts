@@ -2,7 +2,7 @@ export type CEFRLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
 
 export type ContextMode = 'mixed' | 'everyday' | 'tech';
 
-export type ErrorCategory = 'grammar' | 'vocabulary' | 'prepositions' | 'pronunciation';
+export type ErrorCategory = 'grammar' | 'vocabulary' | 'prepositions' | 'pronunciation' | 'listening';
 
 export type AccentPreference = 'en-US' | 'en-GB';
 
@@ -10,7 +10,7 @@ export type SpeechSpeed = 'normal' | 'slow';
 
 export type NavSection = 'dashboard' | 'roadmap' | 'practice' | 'review' | 'settings';
 
-export type PracticeTab = 'vocabulary' | 'pronunciation' | 'writing' | 'grammar' | 'roleplay';
+export type PracticeTab = 'vocabulary' | 'listening' | 'pronunciation' | 'writing' | 'grammar' | 'roleplay';
 
 export interface CuratedLink {
   label: string;
@@ -110,7 +110,7 @@ export interface PlacementQuestion {
   instructionEs: string;
   promptText: string;
   options?: string[];
-  hintEs: string;
+  hintEs?: string;
   expectedAnswer: string;
 }
 
@@ -269,4 +269,29 @@ export interface QuickSessionBundle {
     scenarioEs: string;
     usefulChunks: Array<{ en: string; es: string }>;
   };
+}
+
+export interface ListeningQuestion {
+  id: string;
+  questionEs: string;
+  options: string[];
+  correctOption: string;
+  explanationEs: string;
+}
+
+export interface ListeningKeyExpression {
+  en: string;
+  es: string;
+  example: string;
+}
+
+export interface ListeningExercise {
+  id: string;
+  titleEs: string;
+  contextLabelEs: string;
+  speakerRoleEs: string;
+  transcriptEn: string;
+  translationEs: string;
+  questions: ListeningQuestion[];
+  keyExpressions: ListeningKeyExpression[];
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookCheck, Languages, MessageSquare, Mic, PenLine } from 'lucide-react';
+import { BookCheck, Headphones, Languages, MessageSquare, Mic, PenLine } from 'lucide-react';
 import type {
   AccentPreference,
   CEFRLevel,
@@ -10,6 +10,7 @@ import type {
   UserProgressState,
 } from '../types';
 import { GrammarTutor } from './practice/GrammarTutor';
+import { ListeningLab } from './practice/ListeningLab';
 import { PronunciationLab } from './practice/PronunciationLab';
 import { RoleplayLab } from './practice/RoleplayLab';
 import { VocabularyLab } from './practice/VocabularyLab';
@@ -47,6 +48,7 @@ interface PracticeHubViewProps {
 
 const TABS: Array<{ id: PracticeTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'vocabulary', label: 'Vocabulario', icon: Languages },
+  { id: 'listening', label: 'Escucha', icon: Headphones },
   { id: 'pronunciation', label: 'Pronunciación', icon: Mic },
   { id: 'writing', label: 'Escritura', icon: PenLine },
   { id: 'grammar', label: 'Gramática', icon: BookCheck },
@@ -83,7 +85,7 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
       <div
         role="tablist"
         aria-label="Módulos de práctica"
-        className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
       >
         {TABS.map((tab) => {
           const Icon = tab.icon;
@@ -121,6 +123,22 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
           onToggleLearnedWord={onToggleLearnedVocab}
           onAddFlashcard={onAddFlashcard}
           onLogErrors={onLogErrors}
+          onSessionComplete={onSessionComplete}
+        />
+      )}
+
+      {activeTab === 'listening' && (
+        <ListeningLab
+          level={state.currentLevel}
+          contextMode={state.preferences.contextMode}
+          accent={state.preferences.accent}
+          speechSpeed={state.preferences.speechSpeed}
+          recentPrompts={state.recentPrompts}
+          savedFlashcardFronts={state.srsCards.map((c) => c.front)}
+          onChangeAccent={onChangeAccent}
+          onChangeSpeed={onChangeSpeed}
+          onLogErrors={onLogErrors}
+          onAddFlashcard={onAddFlashcard}
           onSessionComplete={onSessionComplete}
         />
       )}

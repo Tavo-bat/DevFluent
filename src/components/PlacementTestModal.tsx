@@ -26,6 +26,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [questions, setQuestions] = useState<PlacementQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [skippedIds, setSkippedIds] = useState<Record<string, boolean>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [evaluation, setEvaluation] = useState<PlacementEvaluation | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'incorrect'>('incorrect');
@@ -36,6 +37,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
     setEvaluation(null);
     setCurrentIndex(0);
     setAnswers({});
+    setSkippedIds({});
     try {
       const res = await aiApi.generatePlacement(contextMode);
       const list = Array.isArray(res?.questions) ? res.questions : [];
@@ -59,6 +61,29 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
     loadQuestions();
   }, []);
 
+  const handleSelectAnswer = (questionId: string, value: string) => {
+    setAnswers((prev) => ({ ...prev, [questionId]: value }));
+    setSkippedIds((prev) => {
+      if (!prev[questionId]) return prev;
+      const next = { ...prev };
+      delete next[questionId];
+      return next;
+    });
+  };
+
+  const handleSkipQuestion = (questionId: string) => {
+    setAnswers((prev) => {
+      if (!(questionId in prev)) return prev;
+      const next = { ...prev };
+      delete next[questionId];
+      return next;
+    });
+    setSkippedIds((prev) => ({ ...prev, [questionId]: true }));
+    if (currentIndex < questions.length - 1) {
+      setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
+    }
+  };
+
   const handleEvaluate = async () => {
     setGrading(true);
     setError(null);
@@ -68,7 +93,9 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
         type: q.type,
         promptText: q.promptText,
         expectedAnswer: q.expectedAnswer,
-        userAnswer: answers[q.id]?.trim() || '(sin respuesta)',
+        userAnswer: skippedIds[q.id]
+          ? '(omitida - no estoy seguro)'
+          : answers[q.id]?.trim() || '(sin respuesta)',
       }));
       const result = await aiApi.evaluatePlacement(contextMode, submissions);
       setEvaluation({
@@ -90,6 +117,10 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
   const answeredCount = useMemo(
     () => questions.filter((q) => Boolean(answers[q.id]?.trim())).length,
     [questions, answers]
+  );
+  const skippedCount = useMemo(
+    () => questions.filter((q) => Boolean(skippedIds[q.id])).length,
+    [questions, skippedIds]
   );
 
   const levelBreakdown = useMemo(() => {
@@ -196,7 +227,10 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                   Pregunta {currentIndex + 1} de {questions.length}
                 </span>
                 <div className="flex items-center gap-3 font-mono tabular-nums">
-                  <span>Respondidas: {answeredCount}/{questions.length}</span>
+                  <span>
+                    Respondidas: {answeredCount}/{questions.length}
+                    {skippedCount > 0 ? ` · Saltadas: ${skippedCount}` : ''}
+                  </span>
                   <span className="text-sky-600 dark:text-sky-400 font-semibold">
                     Nivel {currentQ.targetLevel}
                   </span>
@@ -211,7 +245,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                 />
               </div>
 
-              {/* Question Prompt */}
+              {/* Question Prompt (sin pistas para evaluar conocimiento real) */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   {currentQ.skillTagEs && (
@@ -227,11 +261,6 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                 <p className="text-lg font-semibold text-slate-900 dark:text-white leading-relaxed">
                   {currentQ.promptText}
                 </p>
-                {currentQ.hintEs && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Pista: {currentQ.hintEs}
-                  </p>
-                )}
               </div>
 
               {/* Answer Input: Multiple Choice OR Written Recall */}
@@ -244,9 +273,7 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                       <button
                         key={`${currentQ.id}-opt-${optIdx}`}
                         type="button"
-                        onClick={() =>
-                          setAnswers((prev) => ({ ...prev, [currentQ.id]: option }))
-                        }
+                        onClick={() => handleSelectAnswer(currentQ.id, option)}
                         className={`w-full text-left px-4 py-3.5 rounded-xl border text-sm transition-all flex items-center gap-3 min-h-[48px] ${
                           selected
                             ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-500 text-sky-900 dark:text-sky-100 font-semibold'
@@ -271,18 +298,37 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                 <textarea
                   rows={3}
                   value={answers[currentQ.id] || ''}
-                  onChange={(e) =>
-                    setAnswers((prev) => ({ ...prev, [currentQ.id]: e.target.value }))
-                  }
-                  placeholder="Escribe tu respuesta en inglés (si no la sabes, puedes dejarlo vacío y avanzar)..."
+                  onChange={(e) => handleSelectAnswer(currentQ.id, e.target.value)}
+                  placeholder="Escribe tu respuesta en inglés..."
                   className="w-full rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-500"
                 />
               )}
+
+              {/* Discreet skip option to avoid random guessing */}
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleSkipQuestion(currentQ.id)}
+                  className={`text-xs font-medium transition-colors min-h-[34px] px-2.5 py-1.5 rounded-lg ${
+                    skippedIds[currentQ.id]
+                      ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                  }`}
+                >
+                  {skippedIds[currentQ.id]
+                    ? 'Marcada como "No estoy seguro"'
+                    : 'No estoy seguro / Saltar'}
+                </button>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                  Saltar evita adivinar al azar y mejora la precisión del diagnóstico
+                </span>
+              </div>
 
               {/* Compact Level Step Dots */}
               <div className="flex flex-wrap gap-1 pt-1" aria-label="Navegar entre preguntas">
                 {questions.map((q, idx) => {
                   const isAnswered = Boolean(answers[q.id]?.trim());
+                  const isSkipped = Boolean(skippedIds[q.id]);
                   const isCurrent = idx === currentIndex;
                   return (
                     <button
@@ -295,7 +341,9 @@ export const PlacementTestModal: React.FC<PlacementTestModalProps> = ({
                           ? 'bg-sky-600 text-white font-bold'
                           : isAnswered
                             ? 'bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-300/60 dark:border-sky-800'
-                            : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                            : isSkipped
+                              ? 'bg-amber-100/80 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800/80'
+                              : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
                       }`}
                     >
                       {idx + 1}

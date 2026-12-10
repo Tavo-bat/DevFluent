@@ -8,10 +8,11 @@ Combina una ruta estructurada de **A1 a C1 (MCER)** con práctica interactiva im
 
 ## Características principales
 
-- **Test de Nivel Inicial (A1 – C1):** evaluación progresiva de 25 preguntas (5 por nivel) con diagnóstico detallado por nivel MCER, fortalezas y áreas a reforzar.
-- **Ruta Progresiva (A1 – C1):** 25 temas prácticos con reglas claras en español, ejemplos reales con audio (US/UK) y validación de dominio.
+- **Test de Nivel Inicial (A1 – C1):** evaluación progresiva de 25 preguntas (5 por nivel) sin pistas, opción para omitir si no estás seguro y diagnóstico detallado por nivel MCER.
+- **Ruta Progresiva (A1 – C1):** 40 temas prácticos (8 por nivel) con reglas claras en español, ejemplos cotidianos y tech con audio (US/UK) y validación de dominio.
 - **Vocabulario activo:** banco curado por nivel y categoría (cotidiano, tech, *phrasal verbs*, conectores), generación de nuevas palabras con IA y práctica interactiva (*flashcards*, opción múltiple y escritura).
 - **Laboratorio de Práctica:**
+  - **Escucha:** comprensión auditiva real con audio primero (sin texto visible), control de acento US/UK y velocidad 1x/0.75x, 3 preguntas de comprensión y transcripción revelada con expresiones clave guardables.
   - **Gramática:** completar frases, corregir errores, traducir expresiones reales y ordenar oraciones.
   - **Pronunciación:** grabación de voz con diagnóstico fonético y modo silencioso (dictado) para practicar sin micrófono.
   - **Escritura:** retos de redacción reales (Slack, tickets, PRs, mensajes cotidianos) con corrección y alternativa nativa.

@@ -29,6 +29,7 @@ const CATEGORY_LABELS: Record<ErrorCategory, string> = {
   vocabulary: 'Vocabulario',
   prepositions: 'Preposiciones',
   pronunciation: 'Pronunciación',
+  listening: 'Escucha',
 };
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
@@ -38,7 +39,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onPracticeQueuedVoice,
 }) => {
   const totalTopics = CURRICULUM_TOPICS.length;
-  const masteredCount = state.masteredTopicIds.length;
+  const masteredCount = CURRICULUM_TOPICS.filter((t) =>
+    state.masteredTopicIds.includes(t.id)
+  ).length;
   const currentLevelTopics = CURRICULUM_TOPICS.filter((t) => t.level === state.currentLevel);
   const currentLevelMastered = currentLevelTopics.filter((t) =>
     state.masteredTopicIds.includes(t.id)
@@ -56,6 +59,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     vocabulary: 0,
     prepositions: 0,
     pronunciation: 0,
+    listening: 0,
   };
   for (const err of state.errorJournal) {
     if (!err.resolved && errorCounts[err.category] !== undefined) {
@@ -329,6 +333,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {(
                 [
                   { id: 'vocabulary', label: 'Vocabulario', sub: 'Palabras y uso real' },
+                  { id: 'listening', label: 'Escucha', sub: 'Comprensión auditiva' },
                   { id: 'pronunciation', label: 'Pronunciación', sub: 'Voz y fluidez' },
                   { id: 'writing', label: 'Escritura', sub: 'Corrección natural' },
                   { id: 'grammar', label: 'Gramática', sub: 'Ejercicios prácticos' },

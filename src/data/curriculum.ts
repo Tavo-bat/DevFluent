@@ -33,7 +33,67 @@ export const CEFR_LEVELS: Array<{
 ];
 
 export const CURRICULUM_TOPICS: CurriculumTopic[] = [
-  // ==================== A1 ====================
+  // ==================== A1 (8 TEMAS) ====================
+  {
+    id: 'a1-to-be-pronouns',
+    level: 'A1',
+    moduleName: 'Base esencial',
+    title: 'Verbo To Be, pronombres y posesivos',
+    category: 'Fundamentos',
+    quickRuleEs:
+      'Usa am / is / are como verbo principal para describir identidad, estado, ubicación o rol (I am, you/we/they are, he/she/it is). Distingue pronombres sujeto (I, she, they) de adjetivos posesivos (my, her, their) y nunca omitas el sujeto en inglés.',
+    chunkTipEs: 'Frases clave: "I\'m a developer", "It\'s ready", "Their office is nearby" (no confundir their / there).',
+    everydayExample: {
+      en: 'My sister is a doctor, and her clinic is right across from our apartment.',
+      es: 'Mi hermana es médica y su clínica está justo enfrente de nuestro apartamento.',
+    },
+    techExample: {
+      en: 'I\'m a backend developer, and our main server is online now.',
+      es: 'Soy desarrollador backend y nuestro servidor principal está en línea ahora.',
+    },
+    externalLinks: [
+      {
+        label: 'Gramática A1–A2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar',
+      },
+      {
+        label: 'Gramática básica',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/basic-grammar',
+      },
+    ],
+  },
+  {
+    id: 'a1-articles-demonstratives',
+    level: 'A1',
+    moduleName: 'Base esencial',
+    title: 'Artículos (a, an, the) y demostrativos (this/that/these/those)',
+    category: 'Determinantes',
+    quickRuleEs:
+      'Usa a/an para algo singular mencionado por primera vez (an antes de sonido vocálico: an API, an hour; a antes de consonante: a user). Usa the cuando ambos saben de qué hablan. This/these = cerca; that/those = lejos.',
+    chunkTipEs: 'Ojo con el sonido: "an error" y "an HTML file", pero "a URL" (suena /juː/).',
+    everydayExample: {
+      en: 'I bought a new jacket yesterday, and these shoes match it really well.',
+      es: 'Compré una chaqueta nueva ayer y estos zapatos combinan muy bien con ella.',
+    },
+    techExample: {
+      en: 'Open the config file and check if that API key belongs to this environment.',
+      es: 'Abre el archivo de configuración y revisa si esa clave de API pertenece a este entorno.',
+    },
+    externalLinks: [
+      {
+        label: 'Referencia de gramática',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/english-grammar-reference',
+      },
+      {
+        label: 'Guía de gramática inglesa',
+        source: 'Cambridge Dictionary',
+        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
+      },
+    ],
+  },
   {
     id: 'a1-present-simple-routines',
     level: 'A1',
@@ -118,7 +178,7 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         url: 'https://www.perfect-english-grammar.com/prepositions.html',
       },
       {
-        label: 'Gramática inglesa',
+        label: 'Guía de gramática inglesa',
         source: 'Cambridge Dictionary',
         url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
       },
@@ -128,18 +188,48 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     id: 'a1-there-is-countable',
     level: 'A1',
     moduleName: 'Estructura natural',
-    title: 'There is / There are + some, any, much, many',
-    category: 'Gramática esencial',
+    title: 'There is / There are + cuantificadores básicos',
+    category: 'Cuantificadores',
     quickRuleEs:
-      'Usa "There is" (singular / incontables) y "There are" (plural) para decir "hay" — jamás uses "Have" solo. Usa "any" en preguntas/negaciones y "some" en afirmativas. Recuerda: "code", "data", "feedback" e "information" son incontables.',
-    chunkTipEs: 'Frases clave: "There\'s an issue with...", "Do you have any feedback?"',
+      'Para decir "hay" usa SIEMPRE "There is" (singular o incontable como data/info) y "There are" (plural). Nunca uses "Have" para indicar existencia. Usa some en afirmativas y any en preguntas/negaciones; much para incontables y many para contables.',
+    chunkTipEs: 'Error típico hispano: decir "Have a bug". Lo correcto: "There\'s a bug in the header."',
     everydayExample: {
-      en: 'There isn\'t much coffee left, so I\'m going to grab some later.',
-      es: 'No queda mucho café, así que voy a comprar un poco más tarde.',
+      en: 'There isn\'t much milk left, but there are some apples on the counter.',
+      es: 'No queda mucha leche, pero hay algunas manzanas en la encimera.',
     },
     techExample: {
-      en: 'There are two failing tests in this branch, and there isn\'t any documentation yet.',
-      es: 'Hay dos pruebas fallando en esta rama y todavía no hay documentación.',
+      en: 'There are too many warnings in the console, and there isn\'t any documentation yet.',
+      es: 'Hay demasiadas advertencias en la consola y todavía no hay nada de documentación.',
+    },
+    externalLinks: [
+      {
+        label: 'Some y Any — Reglas',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/some-and-any.html',
+      },
+      {
+        label: 'Gramática básica',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/basic-grammar',
+      },
+    ],
+  },
+  {
+    id: 'a1-wh-questions-word-order',
+    level: 'A1',
+    moduleName: 'Interacción diaria',
+    title: 'Preguntas con Wh- y orden natural de frases',
+    category: 'Preguntas y sintaxis',
+    quickRuleEs:
+      'En inglés las preguntas siguen el orden Wh- + auxiliar + sujeto + verbo base (Where do you live? Why did it fail?). Con el verbo "to be" solo inviertes: Wh- + am/is/are + sujeto (Where is the file?). Los adjetivos van siempre ANTES del sustantivo.',
+    chunkTipEs: 'Frases clave: "What does this mean?", "How long does it take?", "Where are the logs?"',
+    everydayExample: {
+      en: 'What time does the coffee shop close, and how far is it from here?',
+      es: '¿A qué hora cierra la cafetería y qué tan lejos está de aquí?',
+    },
+    techExample: {
+      en: 'Which branch do we use for staging, and why does the test suite run so slowly?',
+      es: '¿Qué rama usamos para staging y por qué corre tan lento el conjunto de pruebas?',
     },
     externalLinks: [
       {
@@ -148,9 +238,9 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar',
       },
       {
-        label: 'Some and any',
+        label: 'Tiempos verbales y preguntas',
         source: 'Perfect English Grammar',
-        url: 'https://www.perfect-english-grammar.com/some-and-any.html',
+        url: 'https://www.perfect-english-grammar.com/verb-tenses.html',
       },
     ],
   },
@@ -158,24 +248,56 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     id: 'a1-questions-can-requests',
     level: 'A1',
     moduleName: 'Interacción diaria',
-    title: 'Preguntas directas y pedidos amables con Can / Could',
-    category: 'Expresiones naturales',
+    title: 'Can / Could para habilidades y pedidos amables',
+    category: 'Modales básicos',
     quickRuleEs:
-      'En inglés las preguntas invierten auxiliar y sujeto: (Wh-) + auxiliar + sujeto + verbo. Usa "Could you...?" para pedir favores con naturalidad sin sonar brusco.',
-    chunkTipEs: 'Fórmulas listas para usar: "Could you take a quick look at...?", "How do you spell...?"',
+      'Usa "Can" para habilidades y permisos informales ("Can you hear me?"). Usa "Could" para sonar amable y profesional en pedidos diarios o laborales ("Could you share your screen?"). Después de can/could el verbo va siempre en forma base sin "to".',
+    chunkTipEs: 'Sonido natural: "Could you take a quick look?" suena mucho mejor que "Look at this".',
     everydayExample: {
-      en: 'Could you send me the link again? I can\'t find it in the chat.',
-      es: '¿Podrías mandarme el enlace otra vez? No lo encuentro en el chat.',
+      en: 'Could you please pass me the salt? I can\'t reach it from here.',
+      es: '¿Podrías pasarme la sal, por favor? No la alcanzo desde aquí.',
     },
     techExample: {
-      en: 'Could you share your screen so we can check the console logs together?',
-      es: '¿Podrías compartir pantalla para que revisemos los logs de consola juntos?',
+      en: 'Can you reproduce the error locally, or could you send me the full stack trace?',
+      es: '¿Puedes reproducir el error en local o podrías enviarme la traza completa?',
     },
     externalLinks: [
       {
-        label: 'Basic Grammar Guide',
-        source: 'BBC Learning English',
-        url: 'https://www.bbc.co.uk/learningenglish/english/basic-grammar',
+        label: 'Verbos modales',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/modal-verbs.html',
+      },
+      {
+        label: 'Referencia de gramática',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/english-grammar-reference',
+      },
+    ],
+  },
+
+  // ==================== A2 (8 TEMAS) ====================
+  {
+    id: 'a2-past-simple-narratives',
+    level: 'A2',
+    moduleName: 'Narrar el pasado',
+    title: 'Past Simple: regulares e irregulares',
+    category: 'Tiempos verbales',
+    quickRuleEs:
+      'Para acciones terminadas en un momento concreto del pasado (yesterday, last week, two hours ago). En negaciones y preguntas usa DID + verbo base ("Did you push the changes?", "It didn\'t crash").',
+    chunkTipEs: 'Irregulares diarios y tech: write→wrote, break→broke, build→built, run→ran, send→sent.',
+    everydayExample: {
+      en: 'We went to a new ramen place last night, and the broth tasted amazing.',
+      es: 'Fuimos a un sitio nuevo de ramen anoche y el caldo estuvo increíble.',
+    },
+    techExample: {
+      en: 'Yesterday I fixed the timeout issue and pushed the hotfix before the standup.',
+      es: 'Ayer arreglé el problema de timeout y subí el parche antes de la reunión diaria.',
+    },
+    externalLinks: [
+      {
+        label: 'Lista de verbos irregulares',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/irregular-verbs.html',
       },
       {
         label: 'Gramática A1–A2',
@@ -184,93 +306,121 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
       },
     ],
   },
-
-  // ==================== A2 ====================
   {
-    id: 'a2-past-simple-narratives',
+    id: 'a2-past-continuous-contrast',
     level: 'A2',
-    moduleName: 'Tiempos verbales',
-    title: 'Past Simple: contar qué pasó ayer y cambios realizados',
+    moduleName: 'Narrar el pasado',
+    title: 'Past Continuous y contraste con Past Simple',
     category: 'Tiempos verbales',
     quickRuleEs:
-      'Úsalo para acciones terminadas en un momento concreto (yesterday, last week, two hours ago). En negaciones y preguntas usa "did / didn\'t" + verbo en base ("I didn\'t push", nunca "I didn\'t pushed").',
-    chunkTipEs: 'Estructura de daily: "Yesterday I fixed...", "I ran into an issue when..."',
+      'Usa Past Continuous (was/were + verbo-ing) para la acción de fondo que estaba en progreso, y Past Simple para el evento puntual que la interrumpió (normalmente introducido por "when" o junto a "while").',
+    chunkTipEs: 'Fórmula clásica: "I was testing the checkout when the server went down."',
     everydayExample: {
-      en: 'I meant to text you yesterday, but my phone died on the bus.',
-      es: 'Quise escribirte ayer, pero se me apagó el celular en el bus.',
+      en: 'I was walking to the bus stop when it suddenly started pouring rain.',
+      es: 'Estaba caminando hacia la parada del bus cuando de repente empezó a llover a cántaros.',
     },
     techExample: {
-      en: 'I updated the dependencies and ran the build, but the deployment failed.',
-      es: 'Actualicé las dependencias y corrí el build, pero el despliegue falló.',
+      en: 'While we were migrating the database, a background job threw an unexpected error.',
+      es: 'Mientras estábamos migrando la base de datos, un proceso en segundo plano lanzó un error inesperado.',
     },
     externalLinks: [
       {
-        label: 'Verb Tenses — Guía completa',
+        label: 'Tiempos verbales en inglés',
         source: 'Perfect English Grammar',
         url: 'https://www.perfect-english-grammar.com/verb-tenses.html',
       },
       {
-        label: 'Lista de verbos irregulares',
-        source: 'Perfect English Grammar',
-        url: 'https://www.perfect-english-grammar.com/irregular-verbs.html',
+        label: 'Gramática A1–A2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar',
       },
     ],
   },
   {
     id: 'a2-future-going-to-will',
     level: 'A2',
-    moduleName: 'Tiempos verbales',
-    title: 'Futuro real: going to (planes) vs. will (decisiones al momento)',
-    category: 'Tiempos verbales',
+    moduleName: 'Planes y compromisos',
+    title: 'Futuro real: going to vs. will y presente continuo para citas',
+    category: 'Futuro',
     quickRuleEs:
-      'Usa "be going to" para planes decididos antes de hablar o predicciones con evidencia. Usa "will / \'ll" para ofrecer ayuda, prometer o decidir en el instante.',
-    chunkTipEs: 'Frases útiles: "I\'ll take care of it" (ahora) vs. "I\'m going to refactor this tomorrow" (plan).',
+      'Usa "going to" para intenciones o planes ya decididos. Usa "Present Continuous" para citas cerradas con hora/persona ("I\'m meeting the client at 3"). Usa "will" para decisiones espontáneas, promesas u ofrecimientos ("I\'ll check it right now").',
+    chunkTipEs: 'En oficina/Slack: "I\'ll take a look" (decisión al instante) vs. "I\'m going to refactor this tomorrow" (plan).',
     everydayExample: {
-      en: 'Don\'t worry about the snacks—I\'ll pick something up on my way over.',
-      es: 'No te preocupes por la comida; paso comprando algo de camino.',
+      en: 'I\'m meeting Ana at 7, and we\'re going to cook pasta. Oh, no bread left—I\'ll grab some on the way.',
+      es: 'Me veo con Ana a las 7 y vamos a cocinar pasta. Uy, no queda pan; compro algo de camino.',
     },
     techExample: {
-      en: 'I\'m going to write the unit tests after lunch, and I\'ll ping you once the PR is ready.',
-      es: 'Voy a escribir las pruebas unitarias después de almuerzo y te aviso en cuanto esté listo el PR.',
+      en: 'We\'re going to deploy v2 on Thursday, and I\'ll ping you as soon as the pipeline finishes.',
+      es: 'Vamos a desplegar la v2 el jueves y te aviso apenas termine el pipeline.',
     },
     externalLinks: [
+      {
+        label: 'Will vs. Be Going To',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/will-or-be-going-to.html',
+      },
       {
         label: 'Gramática B1–B2',
         source: 'British Council',
         url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar',
       },
+    ],
+  },
+  {
+    id: 'a2-present-perfect-intro',
+    level: 'A2',
+    moduleName: 'Experiencias y avances',
+    title: 'Introducción al Present Perfect (just, already, yet, ever/never)',
+    category: 'Tiempos verbales',
+    quickRuleEs:
+      'Se forma con have/has + participio pasado. Conecta el pasado con el presente sin decir una fecha exacta: just (recién), already (ya, en afirmativas), yet (todavía/ya, al final de negaciones y preguntas), ever/never (alguna vez / nunca).',
+    chunkTipEs: 'Frases clave: "I\'ve just finished", "Have you tested it yet?", "I\'ve never used Docker."',
+    everydayExample: {
+      en: 'Have you ever tried Thai food? I\'ve already ordered dinner, and it just arrived.',
+      es: '¿Alguna vez has probado la comida tailandesa? Ya pedí la cena y acaba de llegar.',
+    },
+    techExample: {
+      en: 'I\'ve just updated the dependencies, but I haven\'t run the integration tests yet.',
+      es: 'Acabo de actualizar las dependencias, pero todavía no he ejecutado las pruebas de integración.',
+    },
+    externalLinks: [
       {
-        label: 'Will vs. Going to',
+        label: 'Present Perfect vs. Past Simple',
         source: 'Perfect English Grammar',
-        url: 'https://www.perfect-english-grammar.com/will-or-be-going-to.html',
+        url: 'https://www.perfect-english-grammar.com/present-perfect-or-past-simple.html',
+      },
+      {
+        label: 'Gramática A1–A2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar',
       },
     ],
   },
   {
     id: 'a2-comparatives-tradeoffs',
     level: 'A2',
-    moduleName: 'Comparar y decidir',
-    title: 'Comparativos, superlativos y "as... as" para evaluar opciones',
-    category: 'Gramática esencial',
+    moduleName: 'Comparar opciones',
+    title: 'Comparativos, superlativos y "as... as"',
+    category: 'Adjetivos',
     quickRuleEs:
-      'Adjetivos cortos añaden -er / -est (faster, cleaner); largos usan more / most (more reliable, more maintainable). Evita mezclar ambos ("more faster" es incorrecto).',
-    chunkTipEs: 'Para comparar opciones técnicas: "It\'s much easier to maintain than...", "Not as fast as..."',
+      'Adjetivos cortos: -er / the -est (faster, the fastest). Largos: more / the most (more reliable). Igualdad o contraste suave: "not as fast as...". Irregulares clave: good→better→best, bad→worse→worst.',
+    chunkTipEs: 'Frase clave: "much faster than..." (nunca "more faster").',
     everydayExample: {
-      en: 'Working from home is way quieter, though the internet at the café is faster.',
-      es: 'Trabajar desde casa es mucho más tranquilo, aunque el internet del café es más rápido.',
+      en: 'Taking the train is cheaper and much less stressful than driving downtown.',
+      es: 'Tomar el tren es más barato y mucho menos estresante que conducir al centro.',
     },
     techExample: {
-      en: 'This query is much faster than the old one, and the code is easier to read.',
-      es: 'Esta consulta es mucho más rápida que la anterior y el código es más fácil de leer.',
+      en: 'SQLite is simpler to set up, though it isn\'t as scalable as PostgreSQL for high concurrency.',
+      es: 'SQLite es más simple de configurar, aunque no es tan escalable como PostgreSQL para alta concurrencia.',
     },
     externalLinks: [
       {
-        label: 'Referencia de gramática',
+        label: 'Gramática A1–A2',
         source: 'British Council',
-        url: 'https://learnenglish.britishcouncil.org/grammar/english-grammar-reference',
+        url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar',
       },
       {
-        label: 'Gramática inglesa',
+        label: 'Guía de gramática inglesa',
         source: 'Cambridge Dictionary',
         url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
       },
@@ -279,19 +429,19 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
   {
     id: 'a2-modals-obligation',
     level: 'A2',
-    moduleName: 'Recomendaciones y reglas',
-    title: 'Should, have to y must: consejos, obligaciones y buenas prácticas',
-    category: 'Verbos modales',
+    moduleName: 'Consejos y reglas',
+    title: 'Modales prácticos: should, have to, must y don\'t have to',
+    category: 'Modales',
     quickRuleEs:
-      '"Should" = consejo/buena práctica. "Have to" = obligación externa o requisito. Cuidado con las negaciones: "don\'t have to" significa "no es necesario", mientras que "mustn\'t" significa "está prohibido".',
-    chunkTipEs: 'Fórmulas clave: "We don\'t have to rewrite it", "You shouldn\'t commit .env files."',
+      'SHOULD = recomendación o buena práctica. HAVE TO = obligación externa o requisito. MUST = necesidad fuerte o regla estricta. ¡Ojo! "Don\'t have to" significa "no es necesario", mientras que "mustn\'t" significa "está prohibido".',
+    chunkTipEs: 'Nunca digas "must to" ni "should to": el verbo siguiente va limpio ("You should check").',
     everydayExample: {
-      en: 'You don\'t have to bring anything, just get some rest before tonight.',
-      es: 'No hace falta que traigas nada, solo descansa un poco antes de esta noche.',
+      en: 'You don\'t have to bring anything to the dinner, just get there before eight.',
+      es: 'No hace falta que traigas nada a la cena, solo llega antes de las ocho.',
     },
     techExample: {
-      en: 'We have to sanitize user inputs, and we should add rate limiting before launch.',
-      es: 'Tenemos que sanitizar las entradas del usuario y deberíamos agregar límite de peticiones antes de lanzar.',
+      en: 'You must never commit API keys to Git, and you should always validate inputs on the server.',
+      es: 'Nunca debes subir claves de API a Git, y siempre deberías validar las entradas en el servidor.',
     },
     externalLinks: [
       {
@@ -300,9 +450,39 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         url: 'https://www.perfect-english-grammar.com/modal-verbs.html',
       },
       {
-        label: 'Basic Grammar Guide',
+        label: 'Gramática básica',
         source: 'BBC Learning English',
         url: 'https://www.bbc.co.uk/learningenglish/english/basic-grammar',
+      },
+    ],
+  },
+  {
+    id: 'a2-infinitive-vs-gerund-basic',
+    level: 'A2',
+    moduleName: 'Patrones verbales',
+    title: 'Infinitivo vs. Gerundio básico (want to, enjoy doing, need to)',
+    category: 'Patrones verbales',
+    quickRuleEs:
+      'Ciertos verbos de deseo, plan o necesidad piden "to + verbo" (want to, need to, decide to, plan to, hope to). Verbos de gusto o actividad en curso piden "-ing" (enjoy, finish, avoid, keep, don\'t mind). Después de cualquier preposición va siempre "-ing".',
+    chunkTipEs: 'Fórmula rápida: "I enjoy coding", "I need to finish", "Thanks for helping" (nunca "for help").',
+    everydayExample: {
+      en: 'I really enjoy cooking on Sundays, and I want to try a new recipe this weekend.',
+      es: 'Disfruto mucho cocinar los domingos y quiero probar una receta nueva este fin de semana.',
+    },
+    techExample: {
+      en: 'We need to simplify this form and avoid sending duplicate requests to the API.',
+      es: 'Necesitamos simplificar este formulario y evitar enviar solicitudes duplicadas a la API.',
+    },
+    externalLinks: [
+      {
+        label: 'Gerunds and Infinitives',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/gerunds-and-infinitives.html',
+      },
+      {
+        label: 'Gramática A1–A2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar',
       },
     ],
   },
@@ -310,84 +490,114 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     id: 'a2-essential-phrasal-verbs',
     level: 'A2',
     moduleName: 'Vocabulario vivo',
-    title: 'Phrasal verbs esenciales de uso diario y en pantalla',
-    category: 'Phrasal verbs',
+    title: 'Phrasal verbs esenciales diarios y de software',
+    category: 'Phrasal Verbs',
     quickRuleEs:
-      'Los phrasal verbs combinan verbo + partícula y suenan mucho más naturales que sus equivalentes latinos (figure out > solve, set up > configure, hang out > socialize).',
-    chunkTipEs: 'Domina estos 6 primero: figure out, set up, look into, catch up, run out of, end up.',
+      'En inglés hablado real se prefieren verbos compuestos cortos sobre verbos latinos formales: "set up" (configurar), "figure out" (descifrar), "look up" (buscar), "pick up" (recoger), "run out of" (quedarse sin).',
+    chunkTipEs: 'Si dices "figure out" en vez de "discover the solution", sonarás inmediato y natural.',
     everydayExample: {
-      en: 'We ran out of time at the gym, so we ended up grabbing tacos nearby.',
-      es: 'Se nos acabó el tiempo en el gimnasio, así que terminamos comiendo tacos cerca.',
+      en: 'We ran out of coffee, so I\'ll pick some up on my way back home.',
+      es: 'Nos quedamos sin café, así que compraré un poco de regreso a casa.',
     },
     techExample: {
-      en: 'It took me an hour to set up the local environment, and I\'m still trying to figure out this error.',
-      es: 'Me tomó una hora configurar el entorno local y todavía intento descifrar este error.',
+      en: 'It took me twenty minutes to set up the environment and figure out why the port was busy.',
+      es: 'Me tomó veinte minutos configurar el entorno y descifrar por qué el puerto estaba ocupado.',
     },
     externalLinks: [
       {
-        label: 'Phrasal Verbs — Guía y listas',
+        label: 'Phrasal Verbs explicados',
         source: 'Perfect English Grammar',
         url: 'https://www.perfect-english-grammar.com/phrasal-verbs.html',
       },
       {
-        label: 'Vocabulario por niveles',
+        label: 'Vocabulario práctico',
         source: 'British Council',
         url: 'https://learnenglish.britishcouncil.org/vocabulary',
       },
     ],
   },
 
-  // ==================== B1 ====================
+  // ==================== B1 (8 TEMAS) ====================
   {
     id: 'b1-present-perfect-vs-past',
     level: 'B1',
-    moduleName: 'Tiempos clave',
-    title: 'Present Perfect vs. Past Simple (actualizaciones de estado)',
+    moduleName: 'Precisión temporal',
+    title: 'Present Perfect vs. Past Simple',
     category: 'Tiempos verbales',
     quickRuleEs:
-      'Usa Present Perfect (have/has + participio) cuando importa el resultado actual o el tiempo no ha terminado (already, yet, just, since, for). Usa Past Simple cuando dices CUÁNDO pasó (yesterday, in 2024).',
-    chunkTipEs: 'Daily standup real: "I\'ve already pushed the fix" vs. "I pushed the fix an hour ago."',
+      'Usa Present Perfect (have/has + participio) cuando el resultado importa AHORA o el período sigue abierto ("I\'ve fixed it", "so far today"). Usa Past Simple si nombras un momento cerrado ("I fixed it yesterday at 4 PM").',
+    chunkTipEs: 'Error común: "I have deployed it yesterday" ❌ → "I deployed it yesterday" ✅.',
     everydayExample: {
-      en: 'I\'ve known Carlos for three years, and we met during our first semester.',
-      es: 'Conozco a Carlos hace tres años y nos conocimos en el primer semestre.',
+      en: 'I\'ve lived in this neighborhood for three years, and I moved here right after graduation.',
+      es: 'He vivido en este barrio por tres años, y me mudé aquí justo después de graduarme.',
     },
     techExample: {
-      en: 'I haven\'t merged the PR yet because QA just reported an edge case.',
-      es: 'Todavía no he fusionado el PR porque QA acaba de reportar un caso borde.',
+      en: 'I\'ve already opened the pull request, and I ran all the unit tests ten minutes ago.',
+      es: 'Ya abrí el pull request, y corrí todas las pruebas unitarias hace diez minutos.',
     },
     externalLinks: [
       {
-        label: 'Present Perfect or Past Simple',
+        label: 'Present Perfect vs. Past Simple',
         source: 'Perfect English Grammar',
         url: 'https://www.perfect-english-grammar.com/present-perfect-or-past-simple.html',
       },
       {
-        label: 'Intermediate Grammar Guide',
+        label: 'Gramática intermedia',
         source: 'BBC Learning English',
         url: 'https://www.bbc.co.uk/learningenglish/english/intermediate-grammar',
       },
     ],
   },
   {
-    id: 'b1-conditionals-1-2',
+    id: 'b1-used-to-would',
     level: 'B1',
-    moduleName: 'Lógica e hipótesis',
-    title: 'Condicionales 1 y 2: casos reales vs. escenarios hipotéticos',
-    category: 'Condicionales',
+    moduleName: 'Hábitos y cambios',
+    title: 'Used to / Would para hábitos y estados del pasado',
+    category: 'Tiempos verbales',
     quickRuleEs:
-      '1er condicional (real): If + Present Simple, will/can + verbo. 2do condicional (hipotético): If + Past Simple, would/could + verbo. Nunca pongas "will" o "would" justo después de "if".',
-    chunkTipEs: 'Piensa como un if/else: "If we cache this response, it will cut latency in half."',
+      'Usa "used to + verbo base" para hábitos Y estados pasados que ya no existen ("I used to live in Bogotá"). Usa "would + verbo base" solo para acciones repetidas en el pasado (nunca con estados como be, live, have). No confundas con "be used to + -ing" (estar acostumbrado).',
+    chunkTipEs: 'Negación y pregunta: "Did you use to...?" y "We didn\'t use to..." (sin la "d" al final de use).',
     everydayExample: {
-      en: 'If I had more free time this month, I\'d definitely get back into playing guitar.',
-      es: 'Si tuviera más tiempo libre este mes, definitivamente volvería a tocar guitarra.',
+      en: 'I used to drink four cups of coffee a day, and on weekends I would stay up until 3 AM.',
+      es: 'Solía tomar cuatro tazas de café al día, y los fines de semana me quedaba despierto hasta las 3 AM.',
     },
     techExample: {
-      en: 'If we don\'t index that column, the search query will slow down as traffic grows.',
-      es: 'Si no indexamos esa columna, la consulta de búsqueda se volverá lenta al crecer el tráfico.',
+      en: 'Our team used to deploy manually every Friday, and it would always take at least two hours.',
+      es: 'Nuestro equipo solía desplegar manualmente cada viernes, y siempre tomaba al menos dos horas.',
     },
     externalLinks: [
       {
-        label: 'Conditionals Overview',
+        label: 'Gramática B1–B2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar',
+      },
+      {
+        label: 'Gramática intermedia',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/intermediate-grammar',
+      },
+    ],
+  },
+  {
+    id: 'b1-conditionals-0-1',
+    level: 'B1',
+    moduleName: 'Causa y efecto',
+    title: 'Condicionales 0 y 1: reglas automáticas y casos reales',
+    category: 'Condicionales',
+    quickRuleEs:
+      'Condicional 0 (If + presente, presente) expresa hechos generales o reglas técnicas automáticas ("If the token expires, the API returns 401"). Condicional 1 (If + presente, will/can + verbo) expresa resultados reales y probables en el futuro. Nunca pongas "will" justo después de "if".',
+    chunkTipEs: 'Alternativa útil a "if... not": usa "unless" ("Unless we cache this, it will be slow").',
+    everydayExample: {
+      en: 'If I don\'t leave before seven, I\'ll definitely miss the last bus.',
+      es: 'Si no salgo antes de las siete, seguro pierdo el último bus.',
+    },
+    techExample: {
+      en: 'If a user enters an invalid password three times, the system locks the account; if we add rate limiting, it will block bots too.',
+      es: 'Si un usuario ingresa una contraseña inválida tres veces, el sistema bloquea la cuenta; si agregamos límite de peticiones, también bloqueará bots.',
+    },
+    externalLinks: [
+      {
+        label: 'Conditionals — Guía completa',
         source: 'Perfect English Grammar',
         url: 'https://www.perfect-english-grammar.com/conditionals.html',
       },
@@ -399,117 +609,55 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     ],
   },
   {
-    id: 'b1-connectors-contrast',
+    id: 'b1-conditionals-1-2',
     level: 'B1',
-    moduleName: 'Cohesión y discurso',
-    title: 'Conectores naturales: although, even though, however, despite',
-    category: 'Conectores',
+    moduleName: 'Razonamiento hipotético',
+    title: 'Segundo Condicional: escenarios hipotéticos y propuestas',
+    category: 'Condicionales',
     quickRuleEs:
-      '"Although / even though" van seguidos de sujeto + verbo. "Despite / in spite of" van seguidos de sustantivo o verbo-ing (nunca "despite of"). "However" suele iniciar una nueva frase o ir tras punto y coma.',
-    chunkTipEs: 'Reemplaza el repetitivo "but" por "Even though it works locally..." o "Despite the tight deadline..."',
+      'Fórmula: If + Past Simple, would/could + verbo base. Sirve para situaciones imaginarias, poco probables o propuestas arquitectónicas ("If we switched to queues, it would scale better"). Con el verbo "to be" es muy natural usar "If I were you".',
+    chunkTipEs: 'Evita "If I would have..." ❌ → Siempre "If I had..., I would..." ✅.',
     everydayExample: {
-      en: 'Even though I was exhausted, I went to the meetup and ended up having a great time.',
-      es: 'Aunque estaba agotado, fui al meetup y terminé pasándola genial.',
+      en: 'If I had an extra day off this week, I would drive to the mountains to unplug.',
+      es: 'Si tuviera un día libre extra esta semana, manejaría a las montañas para desconectarme.',
     },
     techExample: {
-      en: 'Despite passing all unit tests, the checkout flow still fails on Safari.',
-      es: 'A pesar de pasar todas las pruebas unitarias, el flujo de pago aún falla en Safari.',
+      en: 'If we cached that query in Redis, the dashboard would load in under a second.',
+      es: 'Si guardáramos esa consulta en caché con Redis, el panel cargaría en menos de un segundo.',
     },
     externalLinks: [
       {
-        label: 'Linking words of contrast',
+        label: 'Conditionals — Guía completa',
         source: 'Perfect English Grammar',
-        url: 'https://www.perfect-english-grammar.com/linking-words-contrast.html',
+        url: 'https://www.perfect-english-grammar.com/conditionals.html',
       },
       {
-        label: 'Intermediate Grammar Guide',
+        label: 'Gramática intermedia',
         source: 'BBC Learning English',
         url: 'https://www.bbc.co.uk/learningenglish/english/intermediate-grammar',
       },
     ],
   },
   {
-    id: 'b1-gerunds-vs-infinitives',
+    id: 'b1-passive-voice-practical',
     level: 'B1',
-    moduleName: 'Errores frecuentes',
-    title: 'Gerundio (-ing) vs. Infinitivo (to + verbo) sin calcos del español',
-    category: 'Gramática esencial',
+    moduleName: 'Reportes claros',
+    title: 'Voz Pasiva práctica: reportes, documentación y estados',
+    category: 'Voz pasiva',
     quickRuleEs:
-      'Después de CUALQUIER preposición usa -ing ("before deploying", "thanks for reviewing", "interested in building"). Ciertos verbos exigen -ing (avoid, suggest, keep, finish) y otros "to" (decide, plan, manage, fail).',
-    chunkTipEs: 'Evita el error clásico: "I suggest using Redis" (NUNCA "I suggest to use").',
+      'Se forma con be (en el tiempo adecuado) + participio pasado. Úsala cuando el resultado o proceso importa más que quién lo hizo: "The bug was fixed", "Passwords are encrypted", "The feature will be released on Monday".',
+    chunkTipEs: 'Ideal para tickets y changelogs: "is stored in", "was updated", "has been resolved".',
     everydayExample: {
-      en: 'I\'m thinking about switching gyms because I hate waiting for the machines.',
-      es: 'Estoy pensando en cambiarme de gimnasio porque odio esperar por las máquinas.',
+      en: 'The package was delivered this morning, and all the fragile items were packed carefully.',
+      es: 'El paquete fue entregado esta mañana y todos los artículos frágiles estaban empacados con cuidado.',
     },
     techExample: {
-      en: 'Instead of rewriting the whole service, I suggest adding a retry mechanism first.',
-      es: 'En lugar de reescribir todo el servicio, sugiero agregar un mecanismo de reintento primero.',
+      en: 'User sessions are stored in memory and automatically cleared when the token expires.',
+      es: 'Las sesiones de usuario se almacenan en memoria y se limpian automáticamente cuando expira el token.',
     },
     externalLinks: [
       {
-        label: 'Gerunds and Infinitives',
-        source: 'Perfect English Grammar',
-        url: 'https://www.perfect-english-grammar.com/gerunds-and-infinitives.html',
-      },
-      {
-        label: 'Gramática B1–B2',
-        source: 'British Council',
-        url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar',
-      },
-    ],
-  },
-  {
-    id: 'b1-tech-phrasal-verbs',
-    level: 'B1',
-    moduleName: 'Comunicación técnica',
-    title: 'Phrasal verbs clave en equipos de software y resolución de bugs',
-    category: 'Phrasal verbs',
-    quickRuleEs:
-      'En equipos técnicos reales se usan constantemente phrasal verbs para hablar de bugs, arquitectura y entregas: narrow down (acotar), roll back (revertir), spin up (levantar un servicio), break down (dividir tareas), follow up (hacer seguimiento).',
-    chunkTipEs: 'Combina: "narrow down the root cause", "roll back the release", "break down the ticket".',
-    everydayExample: {
-      en: 'Let\'s narrow down the options so we don\'t spend all night picking a movie.',
-      es: 'Acotemos las opciones para no pasar toda la noche eligiendo una película.',
-    },
-    techExample: {
-      en: 'We had to roll back the release after spinning up the new worker caused memory spikes.',
-      es: 'Tuvimos que revertir el despliegue después de que levantar el nuevo worker causara picos de memoria.',
-    },
-    externalLinks: [
-      {
-        label: 'The English We Speak',
-        source: 'BBC Learning English',
-        url: 'https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak',
-      },
-      {
-        label: 'Diccionario y phrasal verbs',
-        source: 'Cambridge Dictionary',
-        url: 'https://dictionary.cambridge.org/dictionary/english/',
-      },
-    ],
-  },
-
-  // ==================== B2 ====================
-  {
-    id: 'b2-passive-voice-docs',
-    level: 'B2',
-    moduleName: 'Documentación y reportes',
-    title: 'Voz pasiva técnica: documentación, postmortems y arquitectura',
-    category: 'Comunicación técnica',
-    quickRuleEs:
-      'Be (en el tiempo adecuado) + participio pasado. Úsala cuando importa el proceso o el objeto afectado más que quién ejecutó la acción (ej. incidencias, specs, changelogs).',
-    chunkTipEs: 'Frases reales: "Tokens are rotated every 24h", "The issue was triggered by...", "This field has been deprecated."',
-    everydayExample: {
-      en: 'My bike got stolen right outside the building, even though it was locked.',
-      es: 'Me robaron la bicicleta justo afuera del edificio, aunque estaba con candado.',
-    },
-    techExample: {
-      en: 'Sensitive credentials are encrypted at rest and should never be logged in plain text.',
-      es: 'Las credenciales sensibles se cifran en reposo y nunca deben registrarse en texto plano.',
-    },
-    externalLinks: [
-      {
-        label: 'The Passive Voice',
+        label: 'Passive Voice explicada',
         source: 'Perfect English Grammar',
         url: 'https://www.perfect-english-grammar.com/passive.html',
       },
@@ -521,21 +669,173 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     ],
   },
   {
-    id: 'b2-modals-deduction-debugging',
-    level: 'B2',
-    moduleName: 'Razonamiento y debugging',
-    title: 'Modales de deducción: must have, might have, can\'t have',
-    category: 'Verbos modales',
+    id: 'b1-relative-clauses-essential',
+    level: 'B1',
+    moduleName: 'Definir con precisión',
+    title: 'Relative Clauses esenciales (who, which, that, where)',
+    category: 'Oraciones complejas',
     quickRuleEs:
-      'Para diagnosticar qué causó algo en el pasado: must have + participio (casi seguro), might/could have (posible), can\'t have (imposible). Clave para depurar incidentes y opinar con precisión.',
-    chunkTipEs: 'Diagnóstico natural: "That migration might have broken the cache", "It can\'t be a network issue."',
+      'Conectan ideas sin repetir sustantivos: who (personas), which (cosas), that (personas o cosas en cláusulas esenciales), where (lugares). Si el pronombre es el objeto, los nativos suelen omitirlo: "The ticket (that) you assigned me".',
+    chunkTipEs: 'No repitas el objeto al final: "The file that I sent you" ✅ (nunca "that I sent it to you" ❌).',
     everydayExample: {
-      en: 'She hasn\'t replied yet—she must have left her phone on silent.',
-      es: 'Todavía no ha respondido; seguro dejó el celular en silencio.',
+      en: 'That\'s the café where we usually study, and the barista who works mornings makes great espresso.',
+      es: 'Esa es la cafetería donde solemos estudiar, y el barista que trabaja en las mañanas hace un gran espresso.',
     },
     techExample: {
-      en: 'The timeout must have been caused by a race condition during concurrent writes.',
-      es: 'El timeout debió ser causado por una condición de carrera durante escrituras concurrentes.',
+      en: 'This is the script that parses incoming webhooks and the folder where error logs are saved.',
+      es: 'Este es el script que procesa los webhooks entrantes y la carpeta donde se guardan los registros de error.',
+    },
+    externalLinks: [
+      {
+        label: 'Relative Clauses',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/relative-clauses.html',
+      },
+      {
+        label: 'Gramática intermedia',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/intermediate-grammar',
+      },
+    ],
+  },
+  {
+    id: 'b1-modals-probability',
+    level: 'B1',
+    moduleName: 'Deducir e investigar',
+    title: 'Modales de probabilidad presente (might, could, must be, can\'t be)',
+    category: 'Modales',
+    quickRuleEs:
+      'Expresan qué tan seguro estás de algo ahora mismo: "must be" (casi seguro que sí), "might / could / may be" (es posible), "can\'t be" (casi seguro que no). No uses "mustn\'t be" para probabilidad negativa; usa siempre "can\'t be".',
+    chunkTipEs: 'En debugging diario: "It might be a cache issue", "That can\'t be right", "The API must be down."',
+    everydayExample: {
+      en: 'She isn\'t answering her phone—she might be in a meeting, or her battery could be dead.',
+      es: 'No contesta el teléfono; puede que esté en una reunión o que se le haya acabado la batería.',
+    },
+    techExample: {
+      en: 'The credentials are valid, so it can\'t be an auth error; it must be a CORS misconfiguration.',
+      es: 'Las credenciales son válidas, así que no puede ser un error de autenticación; debe ser una mala configuración de CORS.',
+    },
+    externalLinks: [
+      {
+        label: 'Modal Verbs — Guía completa',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/modal-verbs.html',
+      },
+      {
+        label: 'Gramática B1–B2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar',
+      },
+    ],
+  },
+  {
+    id: 'b1-connectors-contrast',
+    level: 'B1',
+    moduleName: 'Cohesión al hablar',
+    title: 'Conectores de contraste y causa (although, however, despite, whereas)',
+    category: 'Conectores',
+    quickRuleEs:
+      'ALTHOUGH / EVEN THOUGH / WHEREAS van seguidos de sujeto + verbo ("Although it failed..."). DESPITE / IN SPITE OF van seguidos de sustantivo o -ing ("Despite the delay..."). HOWEVER conecta dos oraciones con punto o punto y coma.',
+    chunkTipEs: 'Nunca digas "Despite of" ❌ ni "Although... but..." ❌ (elige uno de los dos).',
+    everydayExample: {
+      en: 'Despite the heavy rain, we still went for a walk; however, we came back soaked.',
+      es: 'A pesar de la lluvia fuerte, igual salimos a caminar; sin embargo, volvimos empapados.',
+    },
+    techExample: {
+      en: 'Although the build passed locally, it failed in CI, whereas yesterday\'s commit deployed cleanly.',
+      es: 'Aunque la compilación pasó en local, falló en CI, mientras que el commit de ayer se desplegó limpio.',
+    },
+    externalLinks: [
+      {
+        label: 'Linking Words of Contrast',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/linking-words-contrast.html',
+      },
+      {
+        label: 'Gramática B1–B2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar',
+      },
+    ],
+  },
+
+  // ==================== B2 (8 TEMAS) ====================
+  {
+    id: 'b2-past-perfect-narrative',
+    level: 'B2',
+    moduleName: 'Cronología precisa',
+    title: 'Past Perfect y narración en capas',
+    category: 'Tiempos verbales',
+    quickRuleEs:
+      'Usa Past Perfect (had + participio) para aclarar qué acción ocurrió ANTES de otro punto en el pasado. Es esencial al contar anécdotas complejas o reconstruir la línea de tiempo de una caída en producción.',
+    chunkTipEs: 'Marcadores naturales: "By the time...", "Before we noticed...", "It had already..."',
+    everydayExample: {
+      en: 'By the time we got to the airport gate, they had already closed boarding.',
+      es: 'Para cuando llegamos a la puerta del aeropuerto, ya habían cerrado el embarque.',
+    },
+    techExample: {
+      en: 'We realized the checkout failed because an earlier script had overwritten the environment variables.',
+      es: 'Nos dimos cuenta de que el pago falló porque un script anterior había sobrescrito las variables de entorno.',
+    },
+    externalLinks: [
+      {
+        label: 'Tiempos verbales en inglés',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/verb-tenses.html',
+      },
+      {
+        label: 'Curso Upper-Intermediate',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/course/upper-intermediate',
+      },
+    ],
+  },
+  {
+    id: 'b2-third-mixed-conditionals',
+    level: 'B2',
+    moduleName: 'Análisis retrospectivo',
+    title: 'Tercer Condicional y post-mortems sin culpa',
+    category: 'Condicionales',
+    quickRuleEs:
+      'Tercer condicional (If + Past Perfect, would have + participio) analiza qué habría pasado si algo del pasado hubiera sido distinto. Muy usado en retrospectivas y post-mortems para aprender sin señalar personas.',
+    chunkTipEs: 'En inglés hablado "would have" se contrae a "would\'ve" (/ˈwʊdəv/).',
+    everydayExample: {
+      en: 'If I had left ten minutes earlier, I wouldn\'t have missed the connecting train.',
+      es: 'Si hubiera salido diez minutos antes, no habría perdido el tren de conexión.',
+    },
+    techExample: {
+      en: 'If we had added an integration test for that webhook, we would have caught the regression before release.',
+      es: 'Si hubiéramos agregado una prueba de integración para ese webhook, habríamos detectado la regresión antes del lanzamiento.',
+    },
+    externalLinks: [
+      {
+        label: 'Conditionals — Guía completa',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/conditionals.html',
+      },
+      {
+        label: 'Gramática B1–B2',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar',
+      },
+    ],
+  },
+  {
+    id: 'b2-modals-deduction-debugging',
+    level: 'B2',
+    moduleName: 'Diagnóstico en pasado',
+    title: 'Modales perfectos: should have, could have, must have',
+    category: 'Modales avanzados',
+    quickRuleEs:
+      'Modal + have + participio evalúa hechos pasados: "must have" (seguro ocurrió), "might/could have" (pudo haber pasado), "can\'t have" (imposible que pasara), "should have" (habría sido mejor hacerlo / crítica constructiva).',
+    chunkTipEs: 'Evita culpar en equipo: usa "We should\'ve checked..." en vez de "You made a mistake".',
+    everydayExample: {
+      en: 'You must have left your keys in the car—we should have double-checked before locking the door.',
+      es: 'Seguro dejaste las llaves en el carro; debimos haber revisado dos veces antes de cerrar la puerta.',
+    },
+    techExample: {
+      en: 'The memory leak must have started after Tuesday\'s update; we could have spotted it sooner with alerts.',
+      es: 'La fuga de memoria debe haber empezado tras la actualización del martes; pudimos haberla detectado antes con alertas.',
     },
     externalLinks: [
       {
@@ -551,57 +851,57 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     ],
   },
   {
-    id: 'b2-relative-clauses',
+    id: 'b2-reported-speech-meetings',
     level: 'B2',
-    moduleName: 'Precisión sintáctica',
-    title: 'Cláusulas relativas: which, that, where, whose y reducción',
-    category: 'Gramática esencial',
+    moduleName: 'Resumir acuerdos',
+    title: 'Reported Speech: resumir reuniones y feedback',
+    category: 'Estilo indirecto',
     quickRuleEs:
-      'Usa "that" o "which" para cláusulas esenciales (sin comas). Usa SOLO "which" entre comas para información extra o para comentar toda la frase anterior ("..., which broke the build").',
-    chunkTipEs: 'Truco de fluidez: "..., which makes it easier to test" para conectar una consecuencia.',
+      'Para reportar lo que alguien dijo en una reunión, suele retrocederse un tiempo verbal (is→was, will→would, can→could) y usar verbos precisos: mentioned that, asked whether, suggested + -ing, agreed to, warned us that.',
+    chunkTipEs: 'Ojo con say vs. tell: "She told ME that..." (con persona) vs. "She said that..." (sin persona directa).',
     everydayExample: {
-      en: 'He canceled at the last minute, which honestly threw off my whole afternoon.',
-      es: 'Canceló a último minuto, lo cual honestamente me descuadró toda la tarde.',
+      en: 'Carlos mentioned that he was running late and asked whether we could grab a table first.',
+      es: 'Carlos mencionó que venía retrasado y preguntó si podíamos pedir una mesa primero.',
     },
     techExample: {
-      en: 'We decoupled the billing logic from the controller, which makes unit testing straightforward.',
-      es: 'Desacoplamos la lógica de facturación del controlador, lo que facilita las pruebas unitarias.',
+      en: 'The client told us they needed SSO before launch and asked if we could share a revised timeline.',
+      es: 'El cliente nos dijo que necesitaba SSO antes del lanzamiento y preguntó si podíamos compartir un cronograma ajustado.',
     },
     externalLinks: [
-      {
-        label: 'Relative Clauses',
-        source: 'Perfect English Grammar',
-        url: 'https://www.perfect-english-grammar.com/relative-clauses.html',
-      },
       {
         label: 'Gramática B1–B2',
         source: 'British Council',
         url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar',
       },
+      {
+        label: 'Guía de gramática inglesa',
+        source: 'Cambridge Dictionary',
+        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
+      },
     ],
   },
   {
-    id: 'b2-third-mixed-conditionals',
+    id: 'b2-passive-voice-docs',
     level: 'B2',
-    moduleName: 'Postmortems y lecciones',
-    title: 'Tercer condicional y mixtos: evaluar decisiones pasadas',
-    category: 'Condicionales',
+    moduleName: 'Redacción avanzada',
+    title: 'Voz Pasiva avanzada y causativos (have something done)',
+    category: 'Voz pasiva y causativos',
     quickRuleEs:
-      '3er condicional (pasado irreal): If + had + participio, would have + participio. Mixto (causa pasada, efecto presente): If + had + participio, would + verbo base now.',
-    chunkTipEs: 'Postmortem profesional: "If we had added monitoring earlier, we would have caught this in staging."',
+      'Combina pasiva con modales o tiempos perfectos ("needs to be audited", "is being migrated"). Usa el causativo "have/get + objeto + participio" cuando delegas una acción a otra persona o servicio ("I had my laptop repaired", "We got the contract reviewed").',
+    chunkTipEs: 'Matiz clave: "I fixed it" (yo mismo) vs. "I had it reviewed by Security" (lo mandé revisar).',
     everydayExample: {
-      en: 'If I hadn\'t stayed up so late watching that series, I wouldn\'t be this tired today.',
-      es: 'Si no me hubiera quedado hasta tan tarde viendo esa serie, no estaría tan cansado hoy.',
+      en: 'I need to get my bike tuned up before the weekend, and my glasses are still being repaired.',
+      es: 'Necesito mandar ajustar mi bicicleta antes del fin de semana, y mis gafas todavía están siendo reparadas.',
     },
     techExample: {
-      en: 'Had we mocked the external API properly, the CI pipeline wouldn\'t have failed overnight.',
-      es: 'Si hubiéramos simulado bien la API externa, el pipeline de CI no habría fallado durante la noche.',
+      en: 'Before going live, we had the payment flow audited externally and ensured all secrets were rotated.',
+      es: 'Antes de salir a producción, mandamos auditar externamente el flujo de pagos y aseguramos que todos los secretos fueran rotados.',
     },
     externalLinks: [
       {
-        label: 'Conditionals Overview',
+        label: 'Passive Voice explicada',
         source: 'Perfect English Grammar',
-        url: 'https://www.perfect-english-grammar.com/conditionals.html',
+        url: 'https://www.perfect-english-grammar.com/passive.html',
       },
       {
         label: 'Curso Upper-Intermediate',
@@ -611,21 +911,81 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
     ],
   },
   {
-    id: 'b2-code-review-diplomacy',
+    id: 'b2-phrasal-verbs-separable',
     level: 'B2',
-    moduleName: 'Comunicación técnica',
-    title: 'Lenguaje constructivo en Code Reviews y desacuerdos sanos',
-    category: 'Expresiones naturales',
+    moduleName: 'Fluidez léxica',
+    title: 'Phrasal verbs separables e inseparables en trabajo y calle',
+    category: 'Phrasal Verbs',
     quickRuleEs:
-      'En inglés profesional, decir "This is wrong" o "Change this" suena agresivo. Suaviza sugerencias usando preguntas abiertas, "nit:", "What do you think about...?" y "Would it make sense to...?"',
-    chunkTipEs: 'Fórmulas oro: "Just a small nit...", "Could we extract this into a helper?", "Correct me if I\'m wrong, but..."',
+      'En phrasal verbs separables (roll out, track down, turn off, bring up), si el objeto es un pronombre (it, them) DEBE ir en medio: "bring it up" ✅ (nunca "bring up it" ❌). En inseparables (look into, run into, come up with) el objeto siempre va al final.',
+    chunkTipEs: 'Top en equipos de software: "track it down", "roll it back", "look into it", "come up with a workaround".',
     everydayExample: {
-      en: 'I see where you\'re coming from, though I\'m not totally convinced that\'s the best move.',
-      es: 'Entiendo tu punto, aunque no estoy del todo convencido de que sea la mejor jugada.',
+      en: 'That song brings back great memories—turn it up a bit so I can hear the chorus!',
+      es: 'Esa canción trae grandes recuerdos; ¡súbele un poco para poder escuchar el coro!',
     },
     techExample: {
-      en: 'Would it make sense to extract this validation into a shared utility so we don\'t duplicate logic?',
-      es: '¿Tendría sentido extraer esta validación a una utilidad compartida para no duplicar lógica?',
+      en: 'Thanks for bringing that up; I\'ll look into the flaky test and roll back the change if needed.',
+      es: 'Gracias por sacar ese tema; voy a investigar la prueba inestable y revertir el cambio si hace falta.',
+    },
+    externalLinks: [
+      {
+        label: 'Phrasal Verbs explicados',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/phrasal-verbs.html',
+      },
+      {
+        label: 'The English We Speak',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak',
+      },
+    ],
+  },
+  {
+    id: 'b2-relative-clauses',
+    level: 'B2',
+    moduleName: 'Elegancia sintáctica',
+    title: 'Cláusulas relativas avanzadas: non-defining, whose y reducción',
+    category: 'Oraciones complejas',
+    quickRuleEs:
+      'Las cláusulas explicativas van entre comas y NUNCA usan "that" (solo which/who: "The API, which handles auth, ..."). Usa "whose" para posesión ("a service whose latency spiked"). Puedes reducir "which is/are" para mayor concisión ("the metrics shown below").',
+    chunkTipEs: 'Comentario sobre toda la frase anterior: ", which means..." ("It timed out, which broke the sync").',
+    everydayExample: {
+      en: 'My neighbor, whose dog loves chasing tennis balls, offered to water our plants while we\'re away.',
+      es: 'Mi vecino, cuyo perro ama perseguir pelotas de tenis, se ofreció a regar nuestras plantas mientras estamos fuera.',
+    },
+    techExample: {
+      en: 'We replaced the legacy queue, which had been dropping jobs under load, with a worker built in Go.',
+      es: 'Reemplazamos la cola heredada, que venía perdiendo trabajos bajo carga, por un worker construido en Go.',
+    },
+    externalLinks: [
+      {
+        label: 'Relative Clauses',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/relative-clauses.html',
+      },
+      {
+        label: 'Guía de gramática inglesa',
+        source: 'Cambridge Dictionary',
+        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
+      },
+    ],
+  },
+  {
+    id: 'b2-code-review-diplomacy',
+    level: 'B2',
+    moduleName: 'Comunicación profesional',
+    title: 'Lenguaje diplomático en Code Reviews, desacuerdos y negociación',
+    category: 'Pragmática profesional',
+    quickRuleEs:
+      'En inglés profesional las órdenes directas suenan bruscas. Suaviza sugerencias y desacuerdos con preguntas abiertas y condicionales: "Would it make sense to...?", "What if we...?", "I see your point, though I\'m slightly concerned about...".',
+    chunkTipEs: 'Cambia "Change this name" por "Nit: could we rename this for clarity?"',
+    everydayExample: {
+      en: 'I totally see where you\'re coming from, though I wonder if we could split the bill evenly.',
+      es: 'Entiendo totalmente tu punto, aunque me pregunto si podríamos dividir la cuenta por partes iguales.',
+    },
+    techExample: {
+      en: 'Great catch on the edge case! Would it make sense to extract this validation into a small helper?',
+      es: '¡Buen hallazgo con ese caso borde! ¿Tendría sentido extraer esta validación a una pequeña función auxiliar?',
     },
     externalLinks: [
       {
@@ -634,30 +994,30 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         url: 'https://www.bbc.co.uk/learningenglish/english/features/english-at-work',
       },
       {
-        label: 'Gramática inglesa',
-        source: 'Cambridge Dictionary',
-        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
+        label: 'Vocabulario práctico',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/vocabulary',
       },
     ],
   },
 
-  // ==================== C1 ====================
+  // ==================== C1 (8 TEMAS) ====================
   {
     id: 'c1-inversion-emphasis',
     level: 'C1',
-    moduleName: 'Estilo avanzado',
+    moduleName: 'Estilo ejecutivo',
     title: 'Inversión negativa y énfasis: Not only..., Rarely..., Under no circumstances',
-    category: 'Gramática avanzada',
+    category: 'Sintaxis avanzada',
     quickRuleEs:
-      'Al iniciar una frase con un adverbio negativo o restrictivo (Not only, Seldom, Never before, Only after), invierte auxiliar y sujeto como si fuera pregunta para dar impacto y elegancia.',
-    chunkTipEs: 'Impacto en entrevistas y RFCs: "Not only did it reduce latency, but it also cut cloud costs."',
+      'Cuando abres una oración con un adverbio negativo o restrictivo (Not only, Rarely, Never, Only after, Little), inviertes auxiliar + sujeto como en una pregunta: "Not only did it fix the bug, but it also cut latency in half."',
+    chunkTipEs: 'Úsalo con moderación en demos, propuestas y entrevistas para destacar logros clave.',
     everydayExample: {
-      en: 'Rarely do I finish a whole book in one weekend, but that thriller hooked me.',
-      es: 'Rara vez termino un libro entero en un fin de semana, pero ese thriller me atrapó.',
+      en: 'Rarely have I seen a crowd go that quiet during a live acoustic set.',
+      es: 'Rara vez he visto a un público quedarse tan en silencio durante un concierto acústico en vivo.',
     },
     techExample: {
-      en: 'Not only did the new caching layer halve response times, but it also stabilized peak database load.',
-      es: 'La nueva capa de caché no solo redujo a la mitad los tiempos de respuesta, sino que estabilizó la carga pico de la base de datos.',
+      en: 'Not only did the index cut query times by 80%, but it also stabilized CPU spikes during peak hours.',
+      es: 'El índice no solo redujo los tiempos de consulta en un 80 %, sino que también estabilizó los picos de CPU en hora punta.',
     },
     externalLinks: [
       {
@@ -666,28 +1026,28 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         url: 'https://learnenglish.britishcouncil.org/grammar/c1-grammar',
       },
       {
-        label: 'Gramática inglesa',
-        source: 'Cambridge Dictionary',
-        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
+        label: 'Curso Towards Advanced',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/course/towards-advanced',
       },
     ],
   },
   {
     id: 'c1-cleft-sentences-focus',
     level: 'C1',
-    moduleName: 'Estilo avanzado',
+    moduleName: 'Énfasis y claridad',
     title: 'Oraciones hendidas (Cleft sentences): What matters is..., It was X that...',
-    category: 'Cohesión avanzada',
+    category: 'Sintaxis avanzada',
     quickRuleEs:
-      'Sirven para enfocar la atención del oyente exactamente en la causa o prioridad clave. Muy comunes al defender decisiones de diseño o explicar historias con naturalidad.',
-    chunkTipEs: 'Fórmulas nativas: "What caught me off guard was...", "What we actually need is..."',
+      'Permiten poner foco exacto sobre una idea sin elevar el tono: "What concerns me is...", "All we need is...", "It was the retry loop that triggered the outage." Excelentes para persuadir con calma.',
+    chunkTipEs: 'Arranque natural en reuniones: "What really stood out to me was..."',
     everydayExample: {
-      en: 'What bothered me wasn\'t the delay—it was the fact that nobody gave us a heads-up.',
-      es: 'Lo que me molestó no fue el retraso, sino el hecho de que nadie nos avisara.',
+      en: 'What I appreciate most about remote work is not losing two hours in traffic every day.',
+      es: 'Lo que más valoro del trabajo remoto es no perder dos horas en el tráfico cada día.',
     },
     techExample: {
-      en: 'What makes this architecture resilient is that each worker fails independently without cascading.',
-      es: 'Lo que hace resiliente a esta arquitectura es que cada worker falla de forma independiente sin efecto cascada.',
+      en: 'It wasn\'t the database itself that slowed down; what caused the bottleneck was the unindexed join.',
+      es: 'No fue la base de datos en sí lo que se volvió lento; lo que causó el cuello de botella fue el join sin índice.',
     },
     externalLinks: [
       {
@@ -696,28 +1056,28 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         url: 'https://learnenglish.britishcouncil.org/grammar/c1-grammar',
       },
       {
-        label: 'Curso Towards Advanced',
-        source: 'BBC Learning English',
-        url: 'https://www.bbc.co.uk/learningenglish/english/course/towards-advanced',
+        label: 'Guía de gramática inglesa',
+        source: 'Cambridge Dictionary',
+        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
       },
     ],
   },
   {
     id: 'c1-hedging-tradeoffs',
     level: 'C1',
-    moduleName: 'Entrevistas y arquitectura',
+    moduleName: 'Pensamiento crítico',
     title: 'Hedging, matices y trade-offs técnicos con precisión',
-    category: 'Comunicación técnica',
+    category: 'Pragmática C1',
     quickRuleEs:
-      'En inglés C1 evitar afirmaciones absolutas ("always", "never") demuestra criterio senior. Usa marcadores como "tends to", "comes at the expense of", "broadly speaking", "on paper... in practice".',
-    chunkTipEs: 'Estructura de entrevista técnica: "That approach scales well, albeit at the cost of extra operational overhead."',
+      'Los hablantes C1 evitan afirmaciones absolutas cuando hay incertidumbre. Usan "tends to", "arguably", "at the expense of", "provided that", "for the most part" para expresar trade-offs con rigor profesional.',
+    chunkTipEs: 'Estructura oro en entrevistas senior: "It buys us X, albeit at the cost of Y."',
     everydayExample: {
-      en: 'On paper the apartment looks ideal, though in practice the commute might get old fast.',
-      es: 'Sobre el papel el apartamento se ve ideal, aunque en la práctica el trayecto puede cansar rápido.',
+      en: 'Living downtown is undeniably convenient, albeit at the expense of peace and quiet.',
+      es: 'Vivir en el centro es indudablemente práctico, aunque a costa de la tranquilidad y el silencio.',
     },
     techExample: {
-      en: 'Eventual consistency tends to improve write throughput, albeit at the expense of stricter client-side handling.',
-      es: 'La consistencia eventual tiende a mejorar el rendimiento de escritura, aunque a costa de un manejo más estricto en el cliente.',
+      en: 'Microservices tend to improve team autonomy, though arguably at the expense of operational simplicity.',
+      es: 'Los microservicios suelen mejorar la autonomía de los equipos, aunque posiblemente a costa de la simplicidad operativa.',
     },
     externalLinks: [
       {
@@ -726,24 +1086,24 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         url: 'https://www.bbc.co.uk/learningenglish/english/course/towards-advanced',
       },
       {
-        label: 'Gramática inglesa',
-        source: 'Cambridge Dictionary',
-        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
+        label: 'Gramática C1',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/c1-grammar',
       },
     ],
   },
   {
     id: 'c1-participle-clauses',
     level: 'C1',
-    moduleName: 'Concisión y fluidez',
+    moduleName: 'Concisión escrita',
     title: 'Cláusulas de participio para redactar y hablar con concisión',
-    category: 'Gramática avanzada',
+    category: 'Sintaxis avanzada',
     quickRuleEs:
-      'Reemplaza subordinadas largas por participios (-ing para causa/simultaneidad, -ed para pasiva, Having + participio para acción previa). Asegúrate de que el sujeto de ambas cláusulas sea el mismo.',
-    chunkTipEs: 'Compacta explicaciones: "Having profiled the endpoint, we realized the bottleneck was serialization."',
+      'Usa participio presente (-ing) o pasado (-ed / 3ª columna) al inicio de la oración para condensar causa, tiempo o condición: "Having reviewed the logs, we..." o "Built with TypeScript, the SDK...". Asegúrate de que el sujeto de ambas partes sea el mismo.',
+    chunkTipEs: 'Perfecto para RFCs, documentación y entrevistas: "Given the tight deadline, we prioritized..."',
     everydayExample: {
-      en: 'Having lived in both cities, I\'d say the pace of life couldn\'t be more different.',
-      es: 'Habiendo vivido en ambas ciudades, diría que el ritmo de vida no podría ser más distinto.',
+      en: 'Exhausted from the long flight, I skipped dinner and went straight to bed.',
+      es: 'Agotado por el vuelo largo, me salté la cena y me fui directo a dormir.',
     },
     techExample: {
       en: 'Built around an event-driven queue, the service handles traffic spikes without dropping requests.',
@@ -759,6 +1119,96 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
         label: 'Gramática C1',
         source: 'British Council',
         url: 'https://learnenglish.britishcouncil.org/grammar/c1-grammar',
+      },
+    ],
+  },
+  {
+    id: 'c1-mixed-conditionals-nuance',
+    level: 'C1',
+    moduleName: 'Hipótesis avanzadas',
+    title: 'Condicionales mixtos e inversión condicional (Had we..., Were it not for...)',
+    category: 'Condicionales avanzados',
+    quickRuleEs:
+      'Los condicionales mixtos enlazan una decisión pasada con un efecto presente ("If we had documented it then, we wouldn\'t be guessing now"). En registro elegante o técnico puedes omitir "if" e invertir: "Had we caught it earlier...", "Should the job fail...", "Were we to migrate...".',
+    chunkTipEs: 'Fórmula de alto impacto: "Were it not for automated backups, we would have lost that data."',
+    everydayExample: {
+      en: 'Had I known the road was closed, I would be sitting on the beach right now instead of stuck in traffic.',
+      es: 'De haber sabido que la carretera estaba cerrada, estaría sentado en la playa ahora mismo en vez de atascado en el tráfico.',
+    },
+    techExample: {
+      en: 'Had we enforced schema validation from day one, we wouldn\'t be cleaning up malformed records today.',
+      es: 'Si hubiéramos exigido validación de esquemas desde el día uno, hoy no estaríamos limpiando registros mal formados.',
+    },
+    externalLinks: [
+      {
+        label: 'Conditionals — Guía completa',
+        source: 'Perfect English Grammar',
+        url: 'https://www.perfect-english-grammar.com/conditionals.html',
+      },
+      {
+        label: 'Gramática C1',
+        source: 'British Council',
+        url: 'https://learnenglish.britishcouncil.org/grammar/c1-grammar',
+      },
+    ],
+  },
+  {
+    id: 'c1-subjunctive-formal-proposals',
+    level: 'C1',
+    moduleName: 'Propuestas y estándares',
+    title: 'Subjuntivo inglés y lenguaje de propuestas (suggest that X be...)',
+    category: 'Sintaxis formal',
+    quickRuleEs:
+      'Tras verbos y adjetivos de recomendación o exigencia (recommend, insist, propose, it is essential/vital that), el inglés usa el verbo en forma base sin "-s" ni pasado: "I recommend that he check the logs", "It\'s vital that every endpoint be tested."',
+    chunkTipEs: 'También sirve para sonar claro en políticas y arquitectura: "We propose that the rollout be phased."',
+    everydayExample: {
+      en: 'The doctor insisted that he take a full week off and avoid heavy lifting.',
+      es: 'El médico insistió en que él se tomara una semana completa libre y evitara levantar peso.',
+    },
+    techExample: {
+      en: 'Security requires that all audit logs be immutable and that access tokens expire within an hour.',
+      es: 'Seguridad exige que todos los registros de auditoría sean inmutables y que los tokens de acceso expiren en una hora.',
+    },
+    externalLinks: [
+      {
+        label: 'Guía de gramática inglesa',
+        source: 'Cambridge Dictionary',
+        url: 'https://dictionary.cambridge.org/grammar/british-grammar/',
+      },
+      {
+        label: 'Curso Towards Advanced',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/course/towards-advanced',
+      },
+    ],
+  },
+  {
+    id: 'c1-discourse-markers-spoken',
+    level: 'C1',
+    moduleName: 'Fluidez conversacional',
+    title: 'Marcadores de discurso y pivotes naturales (mind you, that being said, all things considered)',
+    category: 'Cohesión avanzada',
+    quickRuleEs:
+      'Los marcadores de discurso te permiten matizar, pivotar o cerrar una idea con naturalidad sin sonar robótico: "That being said" (dicho esto), "All things considered" (considerando todo), "Mind you" (eso sí / ten en cuenta), "By the same token" (del mismo modo).',
+    chunkTipEs: 'En entrevistas o debates evita repetir "but" todo el tiempo; alterna con "That said, ..." o "Having said that, ...".',
+    everydayExample: {
+      en: 'The trip was exhausting; that being said, I\'d go back in a heartbeat—mind you, I\'d pack lighter next time.',
+      es: 'El viaje fue agotador; dicho esto, volvería sin pensarlo; eso sí, empacaría más ligero la próxima vez.',
+    },
+    techExample: {
+      en: 'The refactor took longer than expected; all things considered, though, it already saved us hours of debugging.',
+      es: 'La refactorización tomó más de lo esperado; sin embargo, considerando todo, ya nos ahorró horas de depuración.',
+    },
+    externalLinks: [
+      {
+        label: 'English at Work',
+        source: 'BBC Learning English',
+        url: 'https://www.bbc.co.uk/learningenglish/english/features/english-at-work',
+      },
+      {
+        label: 'Diccionario inglés',
+        source: 'Cambridge Dictionary',
+        url: 'https://dictionary.cambridge.org/dictionary/english/',
       },
     ],
   },

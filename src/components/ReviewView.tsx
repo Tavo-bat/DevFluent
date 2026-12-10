@@ -49,6 +49,7 @@ const CATEGORY_LABELS: Record<ErrorCategory | 'all', string> = {
   vocabulary: 'Vocabulario',
   prepositions: 'Preposiciones',
   pronunciation: 'Pronunciación',
+  listening: 'Escucha',
 };
 
 function formatNextReview(ts: number): string {
@@ -403,7 +404,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({
         <div className="space-y-5">
           {/* Category Filter Buttons */}
           <div className="flex flex-wrap gap-2">
-            {(['all', 'grammar', 'vocabulary', 'prepositions', 'pronunciation'] as const).map(
+            {(['all', 'grammar', 'vocabulary', 'prepositions', 'pronunciation', 'listening'] as const).map(
               (cat) => (
                 <button
                   key={cat}

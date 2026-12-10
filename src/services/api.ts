@@ -3,6 +3,7 @@ import type {
   CEFRLevel,
   ContextMode,
   GeneratedVocabWord,
+  ListeningExercise,
   PlacementEvaluation,
   PlacementQuestion,
   PronunciationEvaluation,
@@ -286,6 +287,18 @@ export const aiApi = {
       '/api/ai/vocabulary/generate',
       params,
       'words'
+    );
+  },
+
+  generateListening(params: {
+    level: CEFRLevel;
+    contextMode: ContextMode;
+    recentPrompts: string[];
+  }) {
+    return postJson<ListeningExercise & { modelUsed: string }>(
+      '/api/ai/listening/generate',
+      params,
+      'transcriptEn'
     );
   },
 };
