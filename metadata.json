@@ -1,0 +1,6 @@
+{
+  "name": "DevFluent",
+  "description": "Plataforma progresiva de autoaprendizaje de inglés cotidiano y técnico para estudiantes de análisis y desarrollo de software.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

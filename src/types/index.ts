@@ -1,0 +1,272 @@
+export type CEFRLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
+
+export type ContextMode = 'mixed' | 'everyday' | 'tech';
+
+export type ErrorCategory = 'grammar' | 'vocabulary' | 'prepositions' | 'pronunciation';
+
+export type AccentPreference = 'en-US' | 'en-GB';
+
+export type SpeechSpeed = 'normal' | 'slow';
+
+export type NavSection = 'dashboard' | 'roadmap' | 'practice' | 'review' | 'settings';
+
+export type PracticeTab = 'vocabulary' | 'pronunciation' | 'writing' | 'grammar' | 'roleplay';
+
+export interface CuratedLink {
+  label: string;
+  source: 'British Council' | 'BBC Learning English' | 'Perfect English Grammar' | 'Cambridge Dictionary';
+  url: string;
+}
+
+export interface CurriculumTopic {
+  id: string;
+  level: CEFRLevel;
+  moduleName: string;
+  title: string;
+  category: string;
+  quickRuleEs: string;
+  chunkTipEs: string;
+  everydayExample: {
+    en: string;
+    es: string;
+  };
+  techExample: {
+    en: string;
+    es: string;
+  };
+  externalLinks: CuratedLink[];
+}
+
+export interface ErrorEntry {
+  id: string;
+  category: ErrorCategory;
+  original: string;
+  correction: string;
+  explanationEs: string;
+  sourceModule: string;
+  createdAt: string;
+  resolved: boolean;
+  addedToSrs?: boolean;
+}
+
+export interface SRSCard {
+  id: string;
+  front: string; // English phrase / chunk
+  back: string; // Spanish meaning / note
+  example: string; // Authentic example sentence
+  level: CEFRLevel;
+  contextTag: string;
+  intervalDays: number;
+  repetitions: number;
+  nextReviewAt: number; // timestamp ms
+  lastReviewedAt?: number;
+  source: 'curated' | 'error' | 'custom';
+}
+
+export interface PendingVoiceItem {
+  id: string;
+  sentence: string;
+  translationEs: string;
+  contextTagEs: string;
+  tipEs?: string;
+  level: CEFRLevel;
+  addedAt: string;
+}
+
+export interface UserPreferences {
+  theme: 'dark' | 'light';
+  contextMode: ContextMode;
+  silentMode: boolean;
+  accent: AccentPreference;
+  speechSpeed: SpeechSpeed;
+  autoPlayRoleplay: boolean;
+}
+
+export interface UserProgressState {
+  version: number;
+  currentLevel: CEFRLevel;
+  placementCompleted: boolean;
+  placementSummaryEs?: string;
+  masteredTopicIds: string[];
+  learnedVocabWords: string[];
+  topicScores: Record<string, number>;
+  streakDays: number;
+  lastActiveDate: string | null; // YYYY-MM-DD
+  sessionsCompleted: number;
+  errorJournal: ErrorEntry[];
+  srsCards: SRSCard[];
+  voiceQueue: PendingVoiceItem[];
+  recentPrompts: string[];
+  preferences: UserPreferences;
+}
+
+// --- AI DTOs ---
+
+export interface PlacementQuestion {
+  id: string;
+  targetLevel: CEFRLevel;
+  type: 'multiple_choice' | 'fill_blank' | 'error_correction' | 'translation';
+  skillTagEs?: string;
+  instructionEs: string;
+  promptText: string;
+  options?: string[];
+  hintEs: string;
+  expectedAnswer: string;
+}
+
+export interface PlacementEvaluation {
+  recommendedLevel: CEFRLevel;
+  scorePercent: number;
+  summaryEs: string;
+  strengthsEs: string[];
+  focusAreasEs: string[];
+  itemResults: Array<{
+    targetLevel?: string;
+    isCorrect: boolean;
+    betterAnswer: string;
+    feedbackEs: string;
+  }>;
+}
+
+export interface GeneratedVocabWord {
+  id: string;
+  word: string;
+  phonetic: string;
+  partOfSpeechEs: string;
+  meaningEs: string;
+  usageNoteEs: string;
+  exampleEn: string;
+  exampleEs: string;
+  category: 'everyday' | 'tech' | 'phrasal' | 'connectors';
+}
+
+export interface QuizQuestion {
+  id: string;
+  type: 'fill_blank' | 'error_correction' | 'translation' | 'word_order';
+  instructionEs: string;
+  promptText: string;
+  scrambledWords: string[];
+  hintEs: string;
+  expectedAnswer: string;
+  errorCategory: 'grammar' | 'vocabulary' | 'prepositions';
+}
+
+export interface QuizGradeResult {
+  id: string;
+  isCorrect: boolean;
+  correctedSentence: string;
+  nativeAlternative: string;
+  explanationEs: string;
+  errorCategory: 'grammar' | 'vocabulary' | 'prepositions';
+}
+
+export interface PronunciationPhrase {
+  id: string;
+  sentence: string;
+  translationEs: string;
+  contextTagEs: string;
+  tipEs: string;
+  focusWords: Array<{
+    word: string;
+    phoneticHint: string;
+    noteEs: string;
+  }>;
+}
+
+export interface PronunciationEvaluation {
+  heardTranscript: string;
+  overallScore: number;
+  pronunciationScore: number;
+  intonationScore: number;
+  fluencyScore: number;
+  summaryEs: string;
+  strengthsEs: string[];
+  unclearWords: Array<{
+    word: string;
+    issueEs: string;
+    howToFixEs: string;
+    phoneticGuide: string;
+  }>;
+}
+
+export interface WritingPrompt {
+  titleEs: string;
+  scenarioEs: string;
+  channelLabel: string;
+  suggestedWordRange: string;
+  usefulChunks: Array<{ en: string; es: string }>;
+}
+
+export interface WritingEvaluation {
+  score: number;
+  correctedVersion: string;
+  nativeAlternative: string;
+  overallFeedbackEs: string;
+  errors: Array<{
+    category: 'grammar' | 'vocabulary' | 'prepositions';
+    original: string;
+    correction: string;
+    explanationEs: string;
+  }>;
+  suggestedFlashcards: Array<{
+    front: string;
+    back: string;
+    example: string;
+  }>;
+}
+
+export interface RoleplayScenario {
+  id: string;
+  titleEs: string;
+  briefEs: string;
+  context: ContextMode;
+  minLevel: CEFRLevel;
+  settingLabel: string;
+}
+
+export interface RoleplayMessage {
+  id: string;
+  role: 'ai' | 'user';
+  text: string;
+  microFeedbackEs?: string;
+}
+
+export interface RoleplaySummary {
+  fluencyScore: number;
+  summaryEs: string;
+  strengthsEs: string[];
+  keyCorrections: Array<{
+    category: 'grammar' | 'vocabulary' | 'prepositions';
+    original: string;
+    correction: string;
+    explanationEs: string;
+  }>;
+  nativeUpgrades: Array<{
+    original: string;
+    upgrade: string;
+    noteEs: string;
+  }>;
+}
+
+export interface QuickSessionBundle {
+  grammarItems: Array<{
+    id: string;
+    type: 'fill_blank' | 'error_correction' | 'translation';
+    instructionEs: string;
+    promptText: string;
+    hintEs: string;
+    expectedAnswer: string;
+    errorCategory: 'grammar' | 'vocabulary' | 'prepositions';
+  }>;
+  voicePhrase: {
+    sentence: string;
+    translationEs: string;
+    tipEs: string;
+    scrambledWords: string[];
+  };
+  microWriting: {
+    titleEs: string;
+    scenarioEs: string;
+    usefulChunks: Array<{ en: string; es: string }>;
+  };
+}
