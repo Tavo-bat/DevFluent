@@ -482,7 +482,7 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({
             <div className="space-y-5">
               {/* Term Header + Audio Controls */}
               <div className="space-y-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-baseline gap-2.5 min-w-0">
                     <h3 className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-slate-900 dark:text-white break-words">
                       {entry.term}
@@ -491,9 +491,23 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({
                       {entry.partOfSpeech}
                     </span>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/80 font-mono text-xs font-bold text-sky-700 dark:text-sky-300 shrink-0">
-                    {entry.cefrLevel}
-                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="px-2.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/80 font-mono text-xs font-bold text-sky-700 dark:text-sky-300">
+                      {entry.cefrLevel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void runSearch(lastSubmittedQuery || entry.term, { skipCache: true })
+                      }
+                      disabled={loading}
+                      title="Actualizar ficha desde IA"
+                      aria-label={`Actualizar ficha de ${entry.term}`}
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300 hover:border-sky-400 dark:hover:border-sky-600 transition-colors disabled:opacity-50 cursor-pointer"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
 
                 {entry.detectedLang === 'es' && (

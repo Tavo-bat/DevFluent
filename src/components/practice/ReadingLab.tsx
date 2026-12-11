@@ -249,6 +249,25 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
     });
   };
 
+  const handleToggleSpeed = () => {
+    const nextSpeed: SpeechSpeed = speechSpeed === 'normal' ? 'slow' : 'normal';
+    onChangeSpeed(nextSpeed);
+    if (activeReading && speechSupported && playState !== 'idle') {
+      stopSpeaking();
+      setPlayState('playing');
+      setProgress(0);
+      speakListeningClip(activeReading.bodyEn, accent, nextSpeed, {
+        onStart: () => setPlayState('playing'),
+        onProgress: (ratio) => setProgress(ratio),
+        onEnd: () => {
+          setPlayState('idle');
+          setProgress(1);
+        },
+        onError: () => setPlayState('idle'),
+      });
+    }
+  };
+
   const handleGenerateNewReading = async () => {
     setGenerating(true);
     setError(null);
@@ -511,6 +530,24 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
                     )}
                   </button>
 
+                  <button
+                    type="button"
+                    onClick={handleToggleSpeed}
+                    title={
+                      speechSpeed === 'normal'
+                        ? 'Velocidad normal (1x). Toca para cambiar a lenta (0.75x)'
+                        : 'Velocidad lenta (0.75x). Toca para cambiar a normal (1x)'
+                    }
+                    aria-label={`Velocidad de lectura: ${speechSpeed === 'normal' ? '1x' : '0.75x'}. Toca para cambiar`}
+                    className={`inline-flex items-center justify-center px-2.5 py-2 rounded-xl border text-xs font-mono font-bold min-h-[40px] min-w-[46px] transition-colors cursor-pointer ${
+                      speechSpeed === 'slow'
+                        ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 dark:border-sky-700 text-sky-700 dark:text-sky-300'
+                        : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    {speechSpeed === 'normal' ? '1x' : '0.75x'}
+                  </button>
+
                   {playState !== 'idle' && (
                     <button
                       type="button"
@@ -522,7 +559,7 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
                     </button>
                   )}
 
-                  {/* Desktop US/UK + 1x/0.75x */}
+                  {/* Desktop US/UK selector */}
                   <div className="hidden md:inline-flex items-center gap-1 ml-1">
                     <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-0.5">
                       {(['en-US', 'en-GB'] as const).map((opt) => (
@@ -537,27 +574,6 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
                           }`}
                         >
                           {opt === 'en-US' ? 'US' : 'UK'}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-0.5">
-                      {(
-                        [
-                          { id: 'normal', label: '1x' },
-                          { id: 'slow', label: '0.75x' },
-                        ] as const
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => onChangeSpeed(opt.id)}
-                          className={`px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-                            speechSpeed === opt.id
-                              ? 'bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 shadow-xs'
-                              : 'text-slate-500 dark:text-slate-400'
-                          }`}
-                        >
-                          {opt.label}
                         </button>
                       ))}
                     </div>
@@ -593,13 +609,27 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
                     {segments.map((seg, sIdx) => {
                       if (seg.expression) {
                         const expr = seg.expression;
+                        const prevText = sIdx > 0 ? segments[sIdx - 1].text : '';
+                        const nextText = sIdx < segments.length - 1 ? segments[sIdx + 1].text : '';
+                        const prevEndsWithOpenPunct = /[("'‘“\[—–-]$/.test(prevText);
+                        const nextStartsWithPunct = /^[.,!?;:)'’"”\]—–-]/.test(nextText);
+                        const leftPad = prevEndsWithOpenPunct
+                          ? 'pl-0'
+                          : prevText.endsWith(' ')
+                            ? 'pl-0.5 -ml-0.5'
+                            : 'pl-0.5';
+                        const rightPad = nextStartsWithPunct
+                          ? 'pr-0'
+                          : nextText.startsWith(' ')
+                            ? 'pr-0.5 -mr-0.5'
+                            : 'pr-0.5';
                         return (
                           <button
                             key={`${pIdx}-expr-${sIdx}`}
                             type="button"
                             onClick={() => onOpenDictionary(expr.en)}
                             title={`${expr.es} — Abrir en el diccionario`}
-                            className="inline px-1 py-0.5 mx-0.5 rounded bg-sky-500/12 dark:bg-sky-400/15 border-b-2 border-sky-500/70 text-sky-900 dark:text-sky-200 font-medium hover:bg-sky-500/25 transition-colors cursor-pointer"
+                            className={`inline py-0.5 ${leftPad} ${rightPad} rounded-sm bg-sky-500/12 dark:bg-sky-400/15 border-b-2 border-sky-500/70 text-sky-900 dark:text-sky-200 font-medium hover:bg-sky-500/25 transition-colors cursor-pointer`}
                           >
                             {seg.text}
                           </button>

@@ -1,6 +1,8 @@
 import type { DictionaryEntry } from '../types';
 
-const DICTIONARY_CACHE_KEY = 'devfluent_dictionary_cache_v1';
+const DICTIONARY_CACHE_KEY = 'devfluent_dictionary_cache_v2';
+const LEGACY_DICTIONARY_CACHE_KEY = 'devfluent_dictionary_cache_v1';
+const CACHE_SCHEMA_VERSION = 2;
 const MAX_CACHED_QUERIES = 50;
 
 export interface CachedDictionaryRecord {
@@ -30,14 +32,18 @@ export function normalizeDictionaryQuery(raw: string): string {
 
 function readStore(): DictionaryCacheStore {
   if (typeof window === 'undefined') {
-    return { version: 1, records: [] };
+    return { version: CACHE_SCHEMA_VERSION, records: [] };
   }
   try {
+    // Clean up legacy v1 dictionary cache so old buggy entries cannot resurface
+    if (window.localStorage.getItem(LEGACY_DICTIONARY_CACHE_KEY)) {
+      window.localStorage.removeItem(LEGACY_DICTIONARY_CACHE_KEY);
+    }
     const raw = window.localStorage.getItem(DICTIONARY_CACHE_KEY);
-    if (!raw) return { version: 1, records: [] };
+    if (!raw) return { version: CACHE_SCHEMA_VERSION, records: [] };
     const parsed = JSON.parse(raw) as Partial<DictionaryCacheStore>;
-    if (!parsed || !Array.isArray(parsed.records)) {
-      return { version: 1, records: [] };
+    if (!parsed || parsed.version !== CACHE_SCHEMA_VERSION || !Array.isArray(parsed.records)) {
+      return { version: CACHE_SCHEMA_VERSION, records: [] };
     }
     const validRecords = parsed.records.filter(
       (item): item is CachedDictionaryRecord =>
@@ -50,9 +56,9 @@ function readStore(): DictionaryCacheStore {
             Array.isArray(item.entry.senses)
         )
     );
-    return { version: 1, records: validRecords.slice(0, MAX_CACHED_QUERIES) };
+    return { version: CACHE_SCHEMA_VERSION, records: validRecords.slice(0, MAX_CACHED_QUERIES) };
   } catch {
-    return { version: 1, records: [] };
+    return { version: CACHE_SCHEMA_VERSION, records: [] };
   }
 }
 
@@ -62,7 +68,7 @@ function writeStore(store: DictionaryCacheStore): void {
     window.localStorage.setItem(
       DICTIONARY_CACHE_KEY,
       JSON.stringify({
-        version: 1,
+        version: CACHE_SCHEMA_VERSION,
         records: store.records.slice(0, MAX_CACHED_QUERIES),
       })
     );
@@ -92,7 +98,7 @@ export function getCachedDictionaryEntry(query: string): DictionaryEntry | null 
     ...store.records.slice(0, matchIndex),
     ...store.records.slice(matchIndex + 1),
   ];
-  writeStore({ version: 1, records: nextRecords });
+  writeStore({ version: CACHE_SCHEMA_VERSION, records: nextRecords });
   return matched.entry;
 }
 
@@ -117,7 +123,7 @@ export function saveCachedDictionaryEntry(query: string, entry: DictionaryEntry)
     ...filtered,
   ].slice(0, MAX_CACHED_QUERIES);
 
-  writeStore({ version: 1, records: nextRecords });
+  writeStore({ version: CACHE_SCHEMA_VERSION, records: nextRecords });
 }
 
 export function getDictionaryHistory(limit = 12): DictionaryHistoryItem[] {

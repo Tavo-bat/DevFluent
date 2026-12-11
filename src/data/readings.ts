@@ -12,7 +12,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Primer día en el equipo de desarrollo',
     authorOrSourceEs: 'Ana · #general',
     bodyEn:
-      'Hi team! Good morning. My name is Ana and I am the new junior developer on the frontend team. I live in Medellin, and I work from home from Monday to Friday. Today I am setting up my laptop and reading the project guide. Please send me a message if you need anything. I am very happy to be here!',
+      "Hi team! Good morning. My name's Ana and I'm the new junior developer on the frontend team. I live in Medellin, and I work from home from Monday to Friday. Today I'm setting up my laptop and reading the project guide. Please send me a message if you need anything. I'm very happy to be here!",
     translationEs:
       '¡Hola equipo! Buenos días. Me llamo Ana y soy la nueva desarrolladora junior del equipo de frontend. Vivo en Medellín y trabajo desde casa de lunes a viernes. Hoy estoy configurando mi portátil y leyendo la guía del proyecto. Por favor envíenme un mensaje si necesitan algo. ¡Estoy muy feliz de estar aquí!',
     questions: [
@@ -40,7 +40,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
         ],
         correctOption: 'Está configurando su portátil y leyendo la guía del proyecto.',
         explanationEs:
-          'Usa Present Continuous para hoy: "Today I am setting up my laptop and reading the project guide."',
+          'Usa Present Continuous para hoy: "Today I\'m setting up my laptop and reading the project guide."',
       },
       {
         id: 'read-a1-1-q3',
@@ -92,7 +92,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Nota rápida de un compañero de piso',
     authorOrSourceEs: 'David · Nota en la nevera',
     bodyEn:
-      'Hey! I am at the supermarket right now. There is no milk in the fridge, and we also need eggs and bread for breakfast. The wifi router is working fine again, so you do not need to call the provider. I can cook dinner tonight around seven. Text me if you want coffee from the shop near the corner.',
+      "Hey! I'm at the supermarket right now. There's no milk in the fridge, and we also need eggs and bread for breakfast. The wifi router is working fine again, so you don't need to call the provider. I can cook dinner tonight around seven. Text me if you want coffee from the shop near the corner.",
     translationEs:
       '¡Hola! Estoy en el supermercado ahora mismo. No hay leche en la nevera, y también necesitamos huevos y pan para el desayuno. El router del wifi está funcionando bien otra vez, así que no necesitas llamar al proveedor. Puedo cocinar la cena esta noche alrededor de las siete. Escríbeme si quieres café de la tienda cerca de la esquina.',
     questions: [
@@ -107,7 +107,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
         ],
         correctOption: 'Porque no hay leche y necesitan huevos y pan.',
         explanationEs:
-          '"There is no milk in the fridge, and we also need eggs and bread for breakfast."',
+          '"There\'s no milk in the fridge, and we also need eggs and bread for breakfast."',
       },
       {
         id: 'read-a1-2-q2',
@@ -120,7 +120,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
         ],
         correctOption: 'Ya funciona bien de nuevo y no hace falta llamar al proveedor.',
         explanationEs:
-          '"The wifi router is working fine again, so you do not need to call the provider."',
+          '"The wifi router is working fine again, so you don\'t need to call the provider."',
       },
       {
         id: 'read-a1-2-q3',
@@ -143,9 +143,9 @@ export const CURATED_READINGS: ReadingPassage[] = [
         noteEs: 'Mucho más natural que decir solo "now" en conversación.',
       },
       {
-        en: 'There is no',
+        en: "There's no",
         es: 'No hay (singular/incontable)',
-        noteEs: 'En inglés no se omite "there"; "milk" es incontable, así que usa "is".',
+        noteEs: 'Contracción natural de "There is no"; "milk" es incontable, así que usa "is".',
       },
       {
         en: 'working fine',
@@ -172,7 +172,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Botón de inicio de sesión sin respuesta',
     authorOrSourceEs: 'QA · Ticket #104',
     bodyEn:
-      'Summary: The login button does not work on mobile phones.\nSteps: Open the app on Android, type your email and password, and tap Sign In. Nothing happens on the screen.\nExpected result: The user enters the home page.\nNote: On desktop browsers, the button works normally. This bug affects all new users on Android today.',
+      "Summary: The login button doesn't work on mobile phones.\nSteps: Open the app on Android, type your email and password, and tap Sign In. Nothing happens on the screen.\nExpected result: The user enters the home page.\nNote: On desktop browsers, the button works normally. This bug affects all new users on Android today.",
     translationEs:
       'Resumen: El botón de inicio de sesión no funciona en teléfonos móviles.\nPasos: Abre la app en Android, escribe tu correo y contraseña, y toca "Sign In". No pasa nada en la pantalla.\nResultado esperado: El usuario entra a la página de inicio.\nNota: En navegadores de escritorio, el botón funciona normalmente. Este bug afecta hoy a todos los usuarios nuevos en Android.',
     questions: [
@@ -216,7 +216,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     ],
     keyExpressions: [
       {
-        en: 'does not work',
+        en: "doesn't work",
         es: 'no funciona',
         noteEs: 'Para objetos y software se usa "work", no "function" en inglés natural.',
       },
@@ -249,7 +249,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Cambio de horario de la reunión diaria',
     authorOrSourceEs: 'Camila · Product Manager',
     bodyEn:
-      'Hi everyone,\nYesterday our design review took longer than expected, so we did not have time to check the sprint board. Tomorrow I am going to meet a client at 9:00 AM, so let us move our daily stand-up to 10:30 AM instead. Please update your tickets before the call. If you cannot attend at that time, just leave a quick status update in Slack. Thanks!',
+      "Hi everyone,\nYesterday our design review took longer than expected, so we didn't have time to check the sprint board. Tomorrow I'm going to meet a client at 9:00 AM, so let's move our daily stand-up to 10:30 AM instead. Please update your tickets before the call. If you can't attend at that time, just leave a quick status update in Slack. Thanks!",
     translationEs:
       'Hola a todos:\nAyer nuestra revisión de diseño tomó más tiempo de lo esperado, así que no tuvimos tiempo de revisar el tablero del sprint. Mañana me voy a reunir con un cliente a las 9:00 AM, así que movamos nuestro daily stand-up a las 10:30 AM en su lugar. Por favor actualicen sus tickets antes de la llamada. Si no pueden asistir a esa hora, solo dejen un reporte rápido de estado en Slack. ¡Gracias!',
     questions: [
@@ -264,14 +264,14 @@ export const CURATED_READINGS: ReadingPassage[] = [
         ],
         correctOption: 'Porque la revisión de diseño duró más de lo previsto.',
         explanationEs:
-          '"Yesterday our design review took longer than expected, so we did not have time to check the sprint board."',
+          '"Yesterday our design review took longer than expected, so we didn\'t have time to check the sprint board."',
       },
       {
         id: 'read-a2-1-q2',
         questionEs: '¿A qué hora quedó programado el daily stand-up de mañana?',
         options: ['A las 10:30 AM.', 'A las 9:00 AM.', 'A las 11:00 AM.', 'Se canceló hasta el viernes.'],
         correctOption: 'A las 10:30 AM.',
-        explanationEs: 'Camila propone moverlo: "let us move our daily stand-up to 10:30 AM instead."',
+        explanationEs: 'Camila propone moverlo: "let\'s move our daily stand-up to 10:30 AM instead."',
       },
       {
         id: 'read-a2-1-q3',
@@ -283,7 +283,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
           'Enviar un correo largo explicando su ausencia.',
         ],
         correctOption: 'Dejar una breve actualización de estado en Slack.',
-        explanationEs: '"If you cannot attend at that time, just leave a quick status update in Slack."',
+        explanationEs: '"If you can\'t attend at that time, just leave a quick status update in Slack."',
       },
     ],
     keyExpressions: [
@@ -317,7 +317,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Confirmación de cambio en reserva de hotel',
     authorOrSourceEs: 'Reception · Central Stay Hotel',
     bodyEn:
-      'Dear guest,\nThank you for your message. We have updated your reservation for next weekend. You will now check in on Friday evening instead of Saturday morning. Your room is on the fourth floor and includes free breakfast and fast wifi. Because you are arriving after 8:00 PM, please remember to bring your ID to the front desk. Let us know if you need airport pickup.',
+      "Dear guest,\nThank you for your message. We've updated your reservation for next weekend. You'll now check in on Friday evening instead of Saturday morning. Your room is on the fourth floor and includes free breakfast and fast wifi. Because you're arriving after 8:00 PM, please remember to bring your ID to the front desk. Let us know if you need airport pickup.",
     translationEs:
       'Estimado huésped:\nGracias por su mensaje. Hemos actualizado su reserva para el próximo fin de semana. Ahora hará el check-in el viernes por la noche en lugar del sábado por la mañana. Su habitación está en el cuarto piso e incluye desayuno gratis y wifi rápido. Como llegará después de las 8:00 PM, por favor recuerde llevar su documento de identidad a recepción. Avísenos si necesita traslado desde el aeropuerto.',
     questions: [
@@ -331,7 +331,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
           'Se canceló el desayuno incluido.',
         ],
         correctOption: 'El huésped llegará el viernes por la noche en vez del sábado por la mañana.',
-        explanationEs: '"You will now check in on Friday evening instead of Saturday morning."',
+        explanationEs: '"You\'ll now check in on Friday evening instead of Saturday morning."',
       },
       {
         id: 'read-a2-2-q2',
@@ -394,7 +394,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Revisión rápida de código en un Pull Request',
     authorOrSourceEs: 'Lucas · Frontend Lead',
     bodyEn:
-      'Nice work on this pull request! The new search bar looks much cleaner than the old version, and the layout works well on small screens. I noticed two small things before we merge: first, the clear button is missing a label for screen readers. Second, there is an unused variable on line 42. Once you fix those two details, I will approve it right away.',
+      "Nice work on this pull request! The new search bar looks much cleaner than the old version, and the layout works well on small screens. I noticed two small things before we merge: first, the clear button is missing a label for screen readers. Second, there's an unused variable on line 42. Once you fix those two details, I'll approve it right away.",
     translationEs:
       '¡Buen trabajo en este pull request! La nueva barra de búsqueda se ve mucho más limpia que la versión anterior, y el diseño funciona bien en pantallas pequeñas. Noté dos pequeñas cosas antes de fusionar: primero, al botón de limpiar le falta una etiqueta para lectores de pantalla. Segundo, hay una variable sin usar en la línea 42. En cuanto corrijas esos dos detalles, lo aprobaré de inmediato.',
     questions: [
@@ -433,7 +433,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
           'Cerrar el Pull Request sin fusionarlo.',
         ],
         correctOption: 'Aprobar el Pull Request de inmediato.',
-        explanationEs: '"Once you fix those two details, I will approve it right away."',
+        explanationEs: '"Once you fix those two details, I\'ll approve it right away."',
       },
     ],
     keyExpressions: [
@@ -471,7 +471,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Aviso previo antes de un despliegue con migración',
     authorOrSourceEs: 'Mateo · #engineering-releases',
     bodyEn:
-      'Quick heads-up for everyone: we are planning to deploy the billing update at 3:00 PM today. I have already tested the database migration in staging, and everything went smoothly. However, checkout might slow down for about two minutes while the new index builds. If you spot any unusual errors in the logs after 3:00 PM, please ping me in this thread so we can roll back quickly if needed.',
+      "Quick heads-up for everyone: we're planning to deploy the billing update at 3:00 PM today. I've already tested the database migration in staging, and everything went smoothly. However, checkout might slow down for about two minutes while the new index builds. If you spot any unusual errors in the logs after 3:00 PM, please ping me in this thread so we can roll back quickly if needed.",
     translationEs:
       'Un aviso rápido para todos: estamos planeando desplegar la actualización de facturación hoy a las 3:00 PM. Ya probé la migración de base de datos en staging y todo salió sin problemas. Sin embargo, el checkout podría ir más lento durante unos dos minutos mientras se construye el nuevo índice. Si detectan errores inusuales en los logs después de las 3:00 PM, por favor etiquétenme en este hilo para poder revertir rápidamente si hace falta.',
     questions: [
@@ -497,7 +497,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
           'Desactivó temporalmente los logs del sistema.',
         ],
         correctOption: 'Probó la migración de base de datos en el entorno de staging.',
-        explanationEs: '"I have already tested the database migration in staging, and everything went smoothly."',
+        explanationEs: '"I\'ve already tested the database migration in staging, and everything went smoothly."',
       },
       {
         id: 'read-b1-1-q3',
@@ -548,7 +548,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Reorganizando una reunión familiar de fin de semana',
     authorOrSourceEs: 'Laura · Correo personal',
     bodyEn:
-      'Hi Daniel,\nI hope your week is going well! I am writing because the weather forecast for Sunday looks awful, and it is probably going to rain all afternoon. Since we planned a barbecue in the park, it might make more sense to move lunch to my apartment instead. Actually, I have already asked my mom, and she offered to bring dessert. Could you let me know by Friday evening if that still works for you?',
+      "Hi Daniel,\nI hope your week is going well! I'm writing because the weather forecast for Sunday looks awful, and it's probably going to rain all afternoon. Since we planned a barbecue in the park, it might make more sense to move lunch to my apartment instead. Actually, I've already asked my mom, and she offered to bring dessert. Could you let me know by Friday evening if that still works for you?",
     translationEs:
       'Hola Daniel:\n¡Espero que tu semana vaya bien! Te escribo porque el pronóstico del clima para el domingo se ve terrible y probablemente lloverá toda la tarde. Como habíamos planeado un asado en el parque, tal vez tenga más sentido pasar el almuerzo a mi apartamento. De hecho, ya le pregunté a mi mamá y se ofreció a llevar el postre. ¿Podrías avisarme antes del viernes por la noche si eso todavía te sirve?',
     questions: [
@@ -562,7 +562,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
           'Porque olvidaron comprar carbón para el asado.',
         ],
         correctOption: 'Porque el pronóstico indica lluvia para el domingo por la tarde.',
-        explanationEs: '"the weather forecast for Sunday looks awful, and it is probably going to rain all afternoon."',
+        explanationEs: '"the weather forecast for Sunday looks awful, and it\'s probably going to rain all afternoon."',
       },
       {
         id: 'read-b1-2-q2',
@@ -626,7 +626,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Archivos CSV con caracteres dañados al exportar',
     authorOrSourceEs: 'Soporte Técnico · Issue #418',
     bodyEn:
-      'Several customers from Latin America reported that exported CSV files display strange symbols whenever a product name contains accents or the letter ñ. I managed to reproduce the issue locally in Excel on Windows, although Google Sheets opens the same file without any problem. It looks like the export endpoint is not including a UTF-8 BOM header. Fixing this should solve the problem for all Windows users without breaking existing integrations.',
+      "Several customers from Latin America reported that exported CSV files display strange symbols whenever a product name contains accents or the letter ñ. I managed to reproduce the issue locally in Excel on Windows, although Google Sheets opens the same file without any problem. It looks like the export endpoint isn't including a UTF-8 BOM header. Fixing this should solve the problem for all Windows users without breaking existing integrations.",
     translationEs:
       'Varios clientes de Latinoamérica reportaron que los archivos CSV exportados muestran símbolos extraños cada vez que un nombre de producto contiene tildes o la letra ñ. Logré reproducir el problema localmente en Excel en Windows, aunque Google Sheets abre el mismo archivo sin problema. Parece que el endpoint de exportación no está incluyendo una cabecera UTF-8 BOM. Corregir esto debería resolver el problema para todos los usuarios de Windows sin romper integraciones existentes.',
     questions: [
@@ -653,7 +653,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
           'El archivo supera el tamaño máximo permitido.',
         ],
         correctOption: 'El endpoint no está incluyendo la cabecera UTF-8 BOM.',
-        explanationEs: '"It looks like the export endpoint is not including a UTF-8 BOM header."',
+        explanationEs: '"It looks like the export endpoint isn\'t including a UTF-8 BOM header."',
       },
       {
         id: 'read-b1-3-q3',
@@ -782,7 +782,7 @@ export const CURATED_READINGS: ReadingPassage[] = [
     titleEs: 'Negociando un plazo realista para una entrega',
     authorOrSourceEs: 'Martín · Cliente / Consultoría',
     bodyEn:
-      'Hi Elena,\nI appreciate you sharing the updated scope earlier today. Looking closely at the additional analytics views, I realized we would need at least four extra days to build and test them properly. If we rush to hit Friday’s deadline, we run the risk of shipping half-baked charts with inconsistent numbers. Would it be sensible to launch the core dashboard on Friday as planned and follow up with the new analytics module next Wednesday? That way your team gets immediate value without compromising quality.',
+      "Hi Elena,\nI appreciate you sharing the updated scope earlier today. Looking closely at the additional analytics views, I realized we'd need at least four extra days to build and test them properly. If we rush to hit Friday’s deadline, we run the risk of shipping half-baked charts with inconsistent numbers. Would it be sensible to launch the core dashboard on Friday as planned and follow up with the new analytics module next Wednesday? That way your team gets immediate value without compromising quality.",
     translationEs:
       'Hola Elena:\nTe agradezco haber compartido el alcance actualizado más temprano hoy. Revisando de cerca las vistas adicionales de analítica, me di cuenta de que necesitaríamos al menos cuatro días extra para construirlas y probarlas bien. Si nos apresuramos para cumplir la fecha del viernes, corremos el riesgo de lanzar gráficas a medias con números inconsistentes. ¿Sería sensato lanzar el panel principal el viernes según lo previsto y entregar el nuevo módulo de analítica el próximo miércoles? Así tu equipo obtiene valor inmediato sin comprometer la calidad.',
     questions: [

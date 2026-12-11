@@ -413,9 +413,13 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                         const typeColor =
                           link.type === 'Ejercicios'
                             ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/80'
-                            : link.type === 'Audio/Video'
-                              ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/80'
-                              : 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800/80';
+                            : link.type === 'Teoría + Ejercicios'
+                              ? 'text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 border-teal-200 dark:border-teal-800/80'
+                              : link.type === 'Contraste + Ejercicios'
+                                ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200 dark:border-indigo-800/80'
+                                : link.type === 'Audio/Video'
+                                  ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/80'
+                                  : 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800/80';
 
                         return (
                           <a

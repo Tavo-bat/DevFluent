@@ -19,7 +19,12 @@ export type PracticeTab =
   | 'grammar'
   | 'roleplay';
 
-export type CuratedLinkType = 'Teoría' | 'Ejercicios' | 'Audio/Video';
+export type CuratedLinkType =
+  | 'Teoría'
+  | 'Ejercicios'
+  | 'Teoría + Ejercicios'
+  | 'Contraste + Ejercicios'
+  | 'Audio/Video';
 
 export type CuratedLinkSource =
   | 'Perfect English Grammar'

@@ -106,18 +106,95 @@ function deriveRegularPast(baseVerb: string): string {
   return tail ? `${ed} ${tail}` : ed;
 }
 
+const IRREGULAR_VERB_FORMS: Record<string, { past: string; participle: string }> = {
+  arise: { past: 'arose', participle: 'arisen' },
+  awake: { past: 'awoke', participle: 'awoken' },
+  be: { past: 'was / were', participle: 'been' },
+  bear: { past: 'bore', participle: 'borne' },
+  beat: { past: 'beat', participle: 'beaten' },
+  become: { past: 'became', participle: 'become' },
+  begin: { past: 'began', participle: 'begun' },
+  bite: { past: 'bit', participle: 'bitten' },
+  blow: { past: 'blew', participle: 'blown' },
+  break: { past: 'broke', participle: 'broken' },
+  choose: { past: 'chose', participle: 'chosen' },
+  come: { past: 'came', participle: 'come' },
+  do: { past: 'did', participle: 'done' },
+  draw: { past: 'drew', participle: 'drawn' },
+  drink: { past: 'drank', participle: 'drunk' },
+  drive: { past: 'drove', participle: 'driven' },
+  eat: { past: 'ate', participle: 'eaten' },
+  fall: { past: 'fell', participle: 'fallen' },
+  fly: { past: 'flew', participle: 'flown' },
+  forbid: { past: 'forbade', participle: 'forbidden' },
+  forget: { past: 'forgot', participle: 'forgotten' },
+  forgive: { past: 'forgave', participle: 'forgiven' },
+  freeze: { past: 'froze', participle: 'frozen' },
+  get: { past: 'got', participle: 'gotten / got' },
+  give: { past: 'gave', participle: 'given' },
+  go: { past: 'went', participle: 'gone' },
+  grow: { past: 'grew', participle: 'grown' },
+  hide: { past: 'hid', participle: 'hidden' },
+  know: { past: 'knew', participle: 'known' },
+  lie: { past: 'lay', participle: 'lain' },
+  mistake: { past: 'mistook', participle: 'mistaken' },
+  overcome: { past: 'overcame', participle: 'overcome' },
+  overtake: { past: 'overtook', participle: 'overtaken' },
+  overwrite: { past: 'overwrote', participle: 'overwritten' },
+  rewrite: { past: 'rewrote', participle: 'rewritten' },
+  ride: { past: 'rode', participle: 'ridden' },
+  ring: { past: 'rang', participle: 'rung' },
+  rise: { past: 'rose', participle: 'risen' },
+  run: { past: 'ran', participle: 'run' },
+  see: { past: 'saw', participle: 'seen' },
+  shake: { past: 'shook', participle: 'shaken' },
+  show: { past: 'showed', participle: 'shown' },
+  shrink: { past: 'shrank', participle: 'shrunk' },
+  sing: { past: 'sang', participle: 'sung' },
+  sink: { past: 'sank', participle: 'sunk' },
+  speak: { past: 'spoke', participle: 'spoken' },
+  spring: { past: 'sprang', participle: 'sprung' },
+  steal: { past: 'stole', participle: 'stolen' },
+  swear: { past: 'swore', participle: 'sworn' },
+  swim: { past: 'swam', participle: 'swum' },
+  take: { past: 'took', participle: 'taken' },
+  tear: { past: 'tore', participle: 'torn' },
+  throw: { past: 'threw', participle: 'thrown' },
+  undergo: { past: 'underwent', participle: 'undergone' },
+  undertake: { past: 'undertook', participle: 'undertaken' },
+  undo: { past: 'undid', participle: 'undone' },
+  wake: { past: 'woke', participle: 'woken' },
+  wear: { past: 'wore', participle: 'worn' },
+  withdraw: { past: 'withdrew', participle: 'withdrawn' },
+  write: { past: 'wrote', participle: 'written' },
+};
+
+function lookupKnownIrregular(baseVerb: string): { past: string; participle: string } | null {
+  const parts = baseVerb.trim().split(/\s+/);
+  const head = (parts[0] || '').toLowerCase();
+  const known = IRREGULAR_VERB_FORMS[head];
+  if (!known) return null;
+  const tail = parts.slice(1).join(' ');
+  return {
+    past: tail ? `${known.past} ${tail}` : known.past,
+    participle: tail ? `${known.participle} ${tail}` : known.participle,
+  };
+}
+
 function normalizeForms(raw: RawForms | null | undefined, fallbackTerm: string) {
   if (!raw || typeof raw !== 'object') return null;
   if (raw.type === 'verb') {
     const base = (raw.base || fallbackTerm || '').trim();
     if (!base) return null;
-    const past = (raw.past || '').trim() || deriveRegularPast(base);
-    const participle = (raw.participle || '').trim() || past;
+    const knownIrregular = lookupKnownIrregular(base);
+    const past = knownIrregular?.past || (raw.past || '').trim() || deriveRegularPast(base);
+    const participle =
+      knownIrregular?.participle || (raw.participle || '').trim() || past;
     const gerund = (raw.gerund || '').trim() || deriveGerund(base);
     const thirdPerson = (raw.thirdPerson || '').trim() || deriveThirdPerson(base);
     return {
       type: 'verb' as const,
-      isIrregular: Boolean(raw.isIrregular),
+      isIrregular: Boolean(knownIrregular || raw.isIrregular),
       base,
       past,
       participle,
