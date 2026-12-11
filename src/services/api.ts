@@ -13,6 +13,7 @@ import type {
   QuickSessionBundle,
   QuizGradeResult,
   QuizQuestion,
+  ReadingPassage,
   RoleplaySummary,
   WritingEvaluation,
   WritingPrompt,
@@ -282,7 +283,7 @@ export const aiApi = {
   generateVocabulary(params: {
     level: CEFRLevel;
     contextMode: ContextMode;
-    category: 'all' | 'everyday' | 'tech' | 'phrasal' | 'connectors';
+    category: 'all' | 'everyday' | 'tech' | 'phrasal' | 'connectors' | 'traps';
     excludeWords: string[];
   }) {
     return postJson<{ words: GeneratedVocabWord[]; modelUsed: string }>(
@@ -301,6 +302,18 @@ export const aiApi = {
       '/api/ai/listening/generate',
       params,
       'transcriptEn'
+    );
+  },
+
+  generateReading(params: {
+    level: CEFRLevel;
+    contextMode: ContextMode;
+    excludeTitles: string[];
+  }) {
+    return postJson<ReadingPassage & { modelUsed: string }>(
+      '/api/reading',
+      params,
+      'bodyEn'
     );
   },
 

@@ -21,6 +21,13 @@ interface GrammarTutorProps {
   level: CEFRLevel;
   contextMode: ContextMode;
   recentPrompts: string[];
+  selectedTopic?: {
+    id: string;
+    level: CEFRLevel;
+    title: string;
+    quickRuleEs: string;
+  } | null;
+  onClearSelectedTopic?: () => void;
   onLogErrors: (
     entries: Array<{
       category: ErrorCategory;
@@ -47,6 +54,8 @@ export const GrammarTutor: React.FC<GrammarTutorProps> = ({
   level,
   contextMode,
   recentPrompts,
+  selectedTopic,
+  onClearSelectedTopic,
   onLogErrors,
   onAddFlashcard,
   onSessionComplete,
@@ -60,7 +69,8 @@ export const GrammarTutor: React.FC<GrammarTutorProps> = ({
   const [results, setResults] = useState<QuizGradeResult[] | null>(null);
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
 
-  const cacheKey = `${level}:${contextMode}`;
+  const effectiveLevel = selectedTopic?.level || level;
+  const cacheKey = `${effectiveLevel}:${contextMode}:${selectedTopic?.id || 'general'}`;
 
   const loadQuiz = async (forceRefresh = true) => {
     if (!forceRefresh && grammarQuizCache.has(cacheKey)) {
@@ -77,8 +87,10 @@ export const GrammarTutor: React.FC<GrammarTutorProps> = ({
     setSavedIds({});
     try {
       const data = await aiApi.generateQuiz({
-        level,
+        level: effectiveLevel,
         contextMode,
+        topicTitle: selectedTopic?.title,
+        topicRule: selectedTopic?.quickRuleEs,
         recentPrompts,
         count: 5,
       });
@@ -96,7 +108,7 @@ export const GrammarTutor: React.FC<GrammarTutorProps> = ({
 
   useEffect(() => {
     loadQuiz(false);
-  }, [level, contextMode]);
+  }, [effectiveLevel, contextMode, selectedTopic?.id]);
 
   const handleGrade = async () => {
     setGrading(true);
@@ -117,7 +129,7 @@ export const GrammarTutor: React.FC<GrammarTutorProps> = ({
         };
       });
 
-      const res = await aiApi.gradeQuiz({ level, items });
+      const res = await aiApi.gradeQuiz({ level: effectiveLevel, items });
       setResults(res.results);
       onSessionComplete(questions.map((q) => q.promptText));
 
@@ -130,7 +142,7 @@ export const GrammarTutor: React.FC<GrammarTutorProps> = ({
             original: item?.userAnswer || '',
             correction: r.correctedSentence,
             explanationEs: r.explanationEs,
-            sourceModule: 'Gramática',
+            sourceModule: selectedTopic ? `Gramática · ${selectedTopic.title}` : 'Gramática',
           };
         });
       onLogErrors(wrong);
@@ -145,6 +157,28 @@ export const GrammarTutor: React.FC<GrammarTutorProps> = ({
 
   return (
     <div className="space-y-4 md:space-y-6">
+      {selectedTopic && (
+        <div className="rounded-xl bg-sky-50/80 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/80 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-sky-700 dark:text-sky-300">
+              Tema de Ruta · Nivel {selectedTopic.level}
+            </p>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+              {selectedTopic.title}
+            </p>
+          </div>
+          {onClearSelectedTopic && (
+            <button
+              type="button"
+              onClick={onClearSelectedTopic}
+              className="px-3 py-1.5 rounded-lg border border-sky-300 dark:border-sky-700 text-xs font-semibold text-sky-800 dark:text-sky-200 hover:bg-sky-100 dark:hover:bg-sky-900/50 min-h-[34px] whitespace-nowrap"
+            >
+              Práctica general
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 md:pb-4 border-b border-slate-200 dark:border-slate-800">
         <div className="hidden md:block">
           <h2 className="text-base font-semibold font-display text-slate-900 dark:text-white">

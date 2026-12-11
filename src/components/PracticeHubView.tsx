@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BookCheck,
   ChevronRight,
+  FileText,
   Headphones,
   Languages,
   MessageSquare,
@@ -16,6 +17,7 @@ import type {
   AccentPreference,
   CEFRLevel,
   ContextMode,
+  CurriculumTopic,
   ErrorCategory,
   PendingVoiceItem,
   PracticeTab,
@@ -26,6 +28,7 @@ import { ContextSelector } from './ContextSelector';
 import { GrammarTutor } from './practice/GrammarTutor';
 import { ListeningLab } from './practice/ListeningLab';
 import { PronunciationLab } from './practice/PronunciationLab';
+import { ReadingLab } from './practice/ReadingLab';
 import { RoleplayLab } from './practice/RoleplayLab';
 import { VocabularyLab, type VocabCategoryFilter } from './practice/VocabularyLab';
 import { WritingLab } from './practice/WritingLab';
@@ -38,6 +41,9 @@ interface PracticeHubViewProps {
   state: UserProgressState;
   queuedVoiceItem: PendingVoiceItem | null;
   onClearQueuedVoiceItem: () => void;
+  selectedGrammarTopic: CurriculumTopic | null;
+  onClearSelectedGrammarTopic: () => void;
+  onOpenDictionary: (query: string) => void;
   onChangeContext: (mode: ContextMode) => void;
   onChangeLevel: (level: CEFRLevel) => void;
   onChangeAccent: (accent: AccentPreference) => void;
@@ -71,6 +77,7 @@ const TABS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: 'vocabulary', label: 'Vocabulario', subtitle: 'Palabras y uso real', icon: Languages },
+  { id: 'reading', label: 'Lectura', subtitle: 'Textos reales y comprensión', icon: FileText },
   { id: 'listening', label: 'Escucha', subtitle: 'Comprensión auditiva', icon: Headphones },
   { id: 'pronunciation', label: 'Pronunciación', subtitle: 'Voz y fluidez', icon: Mic },
   { id: 'writing', label: 'Escritura', subtitle: 'Corrección natural', icon: PenLine },
@@ -86,6 +93,9 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
   state,
   queuedVoiceItem,
   onClearQueuedVoiceItem,
+  selectedGrammarTopic,
+  onClearSelectedGrammarTopic,
+  onOpenDictionary,
   onChangeContext,
   onChangeLevel,
   onChangeAccent,
@@ -99,10 +109,12 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
 }) => {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [vocabLevel, setVocabLevel] = useState<CEFRLevel>(state.currentLevel);
+  const [readingLevel, setReadingLevel] = useState<CEFRLevel>(state.currentLevel);
   const [vocabCategory, setVocabCategory] = useState<VocabCategoryFilter>('all');
 
   useEffect(() => {
     setVocabLevel(state.currentLevel);
+    setReadingLevel(state.currentLevel);
   }, [state.currentLevel]);
 
   useEffect(() => {
@@ -110,11 +122,18 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
   }, [activeTab, mobileLabOpen]);
 
   const activeTabInfo = TABS.find((t) => t.id === activeTab) || TABS[0];
-  const activeLevelForBar = activeTab === 'vocabulary' ? vocabLevel : state.currentLevel;
+  const activeLevelForBar =
+    activeTab === 'vocabulary'
+      ? vocabLevel
+      : activeTab === 'reading'
+        ? readingLevel
+        : activeTab === 'grammar' && selectedGrammarTopic
+          ? selectedGrammarTopic.level
+          : state.currentLevel;
 
   return (
     <div className="space-y-4 md:space-y-6">
-      {/* Desktop Header + Segmented Tabs (unchanged on md+) */}
+      {/* Desktop Header + Segmented Tabs */}
       <div className="hidden md:block space-y-6">
         <div>
           <h1 className="text-2xl font-bold font-display tracking-tight text-slate-900 dark:text-white">
@@ -128,7 +147,7 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
         <div
           role="tablist"
           aria-label="Módulos de práctica"
-          className="grid grid-cols-3 lg:grid-cols-6 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+          className="grid grid-cols-4 lg:grid-cols-7 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
         >
           {TABS.map((tab) => {
             const Icon = tab.icon;
@@ -140,7 +159,7 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
                 aria-selected={active}
                 type="button"
                 onClick={() => onChangeTab(tab.id)}
-                className={`inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all min-h-[44px] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500 ${
+                className={`inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all min-h-[44px] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500 cursor-pointer ${
                   active
                     ? 'bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -167,8 +186,9 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            {TABS.map((tab) => {
+            {TABS.map((tab, idx) => {
               const Icon = tab.icon;
+              const isOddLast = TABS.length % 2 === 1 && idx === TABS.length - 1;
               return (
                 <button
                   key={tab.id}
@@ -178,7 +198,9 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
                     onMobileLabOpenChange(true);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="text-left p-4 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 active:scale-[0.98] hover:border-sky-500/70 transition-all flex flex-col justify-between gap-3 min-h-[104px]"
+                  className={`text-left p-4 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 active:scale-[0.98] hover:border-sky-500/70 transition-all flex flex-col justify-between gap-3 min-h-[104px] ${
+                    isOddLast ? 'col-span-2' : ''
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 inline-flex items-center justify-center">
@@ -259,7 +281,12 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
                         onClick={() => {
                           if (activeTab === 'vocabulary') {
                             setVocabLevel(lvl);
+                          } else if (activeTab === 'reading') {
+                            setReadingLevel(lvl);
                           } else {
+                            if (activeTab === 'grammar' && selectedGrammarTopic) {
+                              onClearSelectedGrammarTopic();
+                            }
                             onChangeLevel(lvl);
                           }
                         }}
@@ -299,8 +326,10 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
                 </div>
               )}
 
-              {/* Acento y velocidad (Escucha y Pronunciación) */}
-              {(activeTab === 'listening' || activeTab === 'pronunciation') && (
+              {/* Acento y velocidad (Lectura, Escucha y Pronunciación) */}
+              {(activeTab === 'reading' ||
+                activeTab === 'listening' ||
+                activeTab === 'pronunciation') && (
                 <div className="grid grid-cols-2 gap-3 pt-1 border-t border-slate-100 dark:border-slate-800">
                   <div className="space-y-1.5">
                     <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Acento</p>
@@ -372,7 +401,26 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
             speechSpeed={state.preferences.speechSpeed}
             learnedWords={state.learnedVocabWords || []}
             savedFlashcardFronts={state.srsCards.map((c) => c.front)}
+            onOpenDictionary={onOpenDictionary}
             onToggleLearnedWord={onToggleLearnedVocab}
+            onAddFlashcard={onAddFlashcard}
+            onLogErrors={onLogErrors}
+            onSessionComplete={onSessionComplete}
+          />
+        )}
+
+        {activeTab === 'reading' && (
+          <ReadingLab
+            level={state.currentLevel}
+            selectedLevel={readingLevel}
+            onChangeSelectedLevel={setReadingLevel}
+            contextMode={state.preferences.contextMode}
+            accent={state.preferences.accent}
+            speechSpeed={state.preferences.speechSpeed}
+            savedFlashcardFronts={state.srsCards.map((c) => c.front)}
+            onChangeAccent={onChangeAccent}
+            onChangeSpeed={onChangeSpeed}
+            onOpenDictionary={onOpenDictionary}
             onAddFlashcard={onAddFlashcard}
             onLogErrors={onLogErrors}
             onSessionComplete={onSessionComplete}
@@ -432,6 +480,8 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
             level={state.currentLevel}
             contextMode={state.preferences.contextMode}
             recentPrompts={state.recentPrompts}
+            selectedTopic={selectedGrammarTopic}
+            onClearSelectedTopic={onClearSelectedGrammarTopic}
             onLogErrors={onLogErrors}
             onAddFlashcard={onAddFlashcard}
             onSessionComplete={onSessionComplete}

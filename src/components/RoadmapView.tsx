@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AlertCircle,
+  BookCheck,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -35,6 +37,7 @@ interface RoadmapViewProps {
   topicScores: Record<string, number>;
   recentPrompts: string[];
   onStartPlacementTest: () => void;
+  onPracticeTopic: (topic: CurriculumTopic) => void;
   onRecordTopicValidation: (topicId: string, scorePercent: number) => void;
   onLogErrors: (
     entries: Array<{
@@ -57,6 +60,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
   topicScores,
   recentPrompts,
   onStartPlacementTest,
+  onPracticeTopic,
   onRecordTopicValidation,
   onLogErrors,
 }) => {
@@ -64,6 +68,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
     placementCompleted ? currentLevel : 'A1'
   );
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [openFormulaIds, setOpenFormulaIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (placementCompleted) {
@@ -293,8 +298,8 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
 
               {isExpanded && (
                 <div className="px-5 pb-6 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-5">
-                  {/* Regla Rápida */}
-                  <div className="space-y-2">
+                  {/* Regla Rápida + Fórmulas desplegables */}
+                  <div className="space-y-2.5">
                     <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       Regla rápida y frases clave
                     </h4>
@@ -304,6 +309,51 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     <p className="text-sm text-sky-700 dark:text-sky-300 font-medium">
                       {topic.chunkTipEs}
                     </p>
+
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        aria-expanded={Boolean(openFormulaIds[topic.id])}
+                        onClick={() =>
+                          setOpenFormulaIds((prev) => ({
+                            ...prev,
+                            [topic.id]: !prev[topic.id],
+                          }))
+                        }
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300 py-1.5 px-3 rounded-lg bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 transition-colors min-h-[36px]"
+                      >
+                        {openFormulaIds[topic.id] ? (
+                          <ChevronUp className="w-3.5 h-3.5 shrink-0" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+                        )}
+                        <span>Ver fórmulas y error común</span>
+                      </button>
+
+                      {openFormulaIds[topic.id] && (
+                        <div className="mt-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 p-3.5 space-y-2.5">
+                          <div className="space-y-1">
+                            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                              Estructura clave
+                            </p>
+                            <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
+                              {topic.formulaEs}
+                            </p>
+                          </div>
+                          <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 flex items-start gap-2">
+                            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                            <div className="space-y-0.5 min-w-0">
+                              <p className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+                                Error típico en español
+                              </p>
+                              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                                {topic.commonMistakeEs}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   {/* Dual Real-World Examples */}
@@ -353,44 +403,69 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     </div>
                   </div>
 
-                  {/* Curated External Links */}
-                  <div className="space-y-2">
+                  {/* Curated Multi-Source External Resource Chips */}
+                  <div className="space-y-2.5">
                     <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                      Material recomendado para profundizar
+                      Recursos externos gratuitos verificados
                     </h4>
-                    <div className="flex flex-wrap gap-x-5 gap-y-2">
-                      {topic.externalLinks.map((link) => (
-                        <a
-                          key={link.url}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-sky-700 dark:text-sky-400 hover:underline min-h-[36px]"
-                        >
-                          <span>
-                            {link.source}: {link.label}
-                          </span>
-                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                        </a>
-                      ))}
+                    <div className="flex flex-wrap gap-2">
+                      {topic.externalLinks.map((link) => {
+                        const typeColor =
+                          link.type === 'Ejercicios'
+                            ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800/80'
+                            : link.type === 'Audio/Video'
+                              ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800/80'
+                              : 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 border-sky-200 dark:border-sky-800/80';
+
+                        return (
+                          <a
+                            key={`${link.url}-${link.label}`}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-sky-400 dark:hover:border-sky-600 text-xs transition-colors min-h-[40px]"
+                          >
+                            <span
+                              className={`px-1.5 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wide shrink-0 ${typeColor}`}
+                            >
+                              {link.type}
+                            </span>
+                            <span className="font-medium text-slate-800 dark:text-slate-100">
+                              <strong className="font-semibold">{link.source}</strong> · {link.label}
+                            </span>
+                            <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  {/* Validate CTA */}
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                  {/* Practice & Validate CTAs */}
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
                     <span className="text-xs text-slate-500 dark:text-slate-400">
-                      Evaluación breve de 5 preguntas · Apruebas con 80%
+                      Validación breve de 5 preguntas · Apruebas con 80%
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => launchValidation(topic)}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
-                    >
-                      <Sparkles className="w-4 h-4" />
-                      <span>
-                        {isMastered ? 'Practicar de nuevo' : 'Validar aprendizaje'}
-                      </span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onPracticeTopic(topic)}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
+                      >
+                        <BookCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                        <span>Practicar este tema</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => launchValidation(topic)}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
+                      >
+                        <Sparkles className="w-4 h-4" />
+                        <span>
+                          {isMastered ? 'Validar de nuevo' : 'Validar aprendizaje'}
+                        </span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}

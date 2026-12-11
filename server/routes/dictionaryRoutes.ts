@@ -64,15 +64,57 @@ function cleanOptionalText(val: unknown): string | null {
   return trimmed;
 }
 
-function normalizeForms(raw: RawForms | null | undefined) {
+function deriveGerund(baseVerb: string): string {
+  const parts = baseVerb.trim().split(/\s+/);
+  const head = parts[0] || '';
+  if (!head) return '';
+  const tail = parts.slice(1).join(' ');
+  let ing = `${head}ing`;
+  if (/ie$/i.test(head)) {
+    ing = `${head.slice(0, -2)}ying`;
+  } else if (/[^e]e$/i.test(head) && head.length > 2) {
+    ing = `${head.slice(0, -1)}ing`;
+  }
+  return tail ? `${ing} ${tail}` : ing;
+}
+
+function deriveThirdPerson(baseVerb: string): string {
+  const parts = baseVerb.trim().split(/\s+/);
+  const head = parts[0] || '';
+  if (!head) return '';
+  const tail = parts.slice(1).join(' ');
+  let third = `${head}s`;
+  if (/(?:s|sh|ch|x|z|o)$/i.test(head)) {
+    third = `${head}es`;
+  } else if (/[^aeiou]y$/i.test(head)) {
+    third = `${head.slice(0, -1)}ies`;
+  }
+  return tail ? `${third} ${tail}` : third;
+}
+
+function deriveRegularPast(baseVerb: string): string {
+  const parts = baseVerb.trim().split(/\s+/);
+  const head = parts[0] || '';
+  if (!head) return '';
+  const tail = parts.slice(1).join(' ');
+  let ed = `${head}ed`;
+  if (/e$/i.test(head)) {
+    ed = `${head}d`;
+  } else if (/[^aeiou]y$/i.test(head)) {
+    ed = `${head.slice(0, -1)}ied`;
+  }
+  return tail ? `${ed} ${tail}` : ed;
+}
+
+function normalizeForms(raw: RawForms | null | undefined, fallbackTerm: string) {
   if (!raw || typeof raw !== 'object') return null;
   if (raw.type === 'verb') {
-    const base = (raw.base || '').trim();
-    const past = (raw.past || '').trim();
-    const participle = (raw.participle || '').trim();
-    const gerund = (raw.gerund || '').trim();
-    const thirdPerson = (raw.thirdPerson || '').trim();
-    if (!base && !past && !participle) return null;
+    const base = (raw.base || fallbackTerm || '').trim();
+    if (!base) return null;
+    const past = (raw.past || '').trim() || deriveRegularPast(base);
+    const participle = (raw.participle || '').trim() || past;
+    const gerund = (raw.gerund || '').trim() || deriveGerund(base);
+    const thirdPerson = (raw.thirdPerson || '').trim() || deriveThirdPerson(base);
     return {
       type: 'verb' as const,
       isIrregular: Boolean(raw.isIrregular),
@@ -196,7 +238,7 @@ function normalizeDictionaryResponse(raw: RawDictionaryPayload, fallbackQuery: s
     pronunciationTip: (raw.pronunciationTip || '').trim(),
     falseFriendAlert: cleanOptionalText(raw.falseFriendAlert),
     usagePattern: cleanOptionalText(raw.usagePattern),
-    forms: normalizeForms(raw.forms),
+    forms: normalizeForms(raw.forms, term),
     senses,
     examples: {
       everyday: {

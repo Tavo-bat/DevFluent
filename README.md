@@ -8,27 +8,29 @@ Combina una ruta estructurada de **A1 a C1 (MCER)** con práctica interactiva im
 
 ## Características principales
 
+- **Diccionario Contextual Inteligente (EN ↔ ES):** accesible desde cualquier pantalla (`Ctrl/Cmd + K`), con detección automática de idioma, nivel MCER calibrado, IPA (US/UK) fiel al consejo de pronunciación, alertas de falsos amigos, tabla completa de 5 formas para verbos con audio, ejemplos cotidianos/tech, colocaciones, familia léxica y caché local en `localStorage` (hasta 50 consultas para ahorrar cuota de IA).
 - **Test de Nivel Inicial (A1 – C1):** evaluación progresiva de 25 preguntas (5 por nivel) sin pistas, opción para omitir si no estás seguro y diagnóstico detallado por nivel MCER.
-- **Ruta Progresiva (A1 – C1):** 40 temas prácticos (8 por nivel) con reglas claras en español, ejemplos cotidianos y tech con audio (US/UK) y validación de dominio.
-- **Vocabulario activo:** banco curado por nivel y categoría (cotidiano, tech, *phrasal verbs*, conectores), generación de nuevas palabras con IA y práctica interactiva (*flashcards*, opción múltiple y escritura).
-- **Laboratorio de Práctica:**
+- **Ruta Progresiva (A1 – C1) multirecurso:** 40 temas prácticos (8 por nivel) con reglas claras, bloque colapsable de fórmulas y error común de hispanohablantes, ejemplos cotidianos y tech con audio (US/UK), botón directo **Practicar este tema**, validación de dominio y enlaces gratuitos verificados por tipo (*Teoría*, *Ejercicios*, *Audio/Video*) de Perfect English Grammar, Test-English, Cambridge Grammar/Dictionary, British Council y BBC Learning English.
+- **Vocabulario activo (local-first):** banco curado local de **110 expresiones reales** (22 por nivel A1–C1) filtrables por categoría (cotidiano, tech, *phrasal verbs*, conectores y **Trampas del español** para falsos amigos y confusiones clásicas), guía de pronunciación aproximada en español, acceso directo al Diccionario Contextual y generación opcional de nuevas palabras con IA.
+- **Laboratorio de Práctica (flujo móvil en 2 pasos):**
+  - **Lectura aplicada (local-first):** 15 lecturas reales curadas en local (3 por nivel A1–C1: Slack, reportes de bugs, correos laborales, comentarios de PR y notas cotidianas), audio US/UK a 1x/0.75x, palabras y expresiones tocables que abren el Diccionario sin perder el avance, 3 preguntas de comprensión e inferencia y botón opcional para generar lecturas nuevas con IA (guardadas en caché local).
   - **Escucha:** comprensión auditiva real con audio primero (sin texto visible), control de acento US/UK y velocidad 1x/0.75x, 3 preguntas de comprensión y transcripción revelada con expresiones clave guardables.
-  - **Gramática:** completar frases, corregir errores, traducir expresiones reales y ordenar oraciones.
+  - **Gramática:** completar frases, corregir errores, traducir expresiones reales y ordenar oraciones (con soporte para práctica dirigida desde cualquier tema de la Ruta A1–C1).
   - **Pronunciación:** grabación de voz con diagnóstico fonético y modo silencioso (dictado) para practicar sin micrófono.
   - **Escritura:** retos de redacción reales (Slack, tickets, PRs, mensajes cotidianos) con corrección y alternativa nativa.
   - **Conversaciones breves:** *roleplays* guiados de 5 turnos con pistas de vocabulario y resumen final.
 - **Sesión rápida de 10 minutos:** rutina combinada de gramática, pronunciación/escucha y micro-escritura.
 - **Repaso inteligente:** tarjetas con repetición espaciada (SRS), diario automático de errores y cola de frases de voz pospuestas.
-- **PWA instalable y respaldo local:** soporte para modo claro/oscuro, instalación en móvil/escritorio y exportación/importación del progreso en JSON.
+- **PWA instalable y respaldo local:** soporte para modo claro/oscuro, selección inteligente de voces nativas en móvil y escritorio, instalación PWA y exportación/importación del progreso en JSON.
 
 ---
 
 ## Stack tecnológico
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Lucide Icons, `vite-plugin-pwa`
-- **Backend / API:** Express + funciones serverless de Vercel (`/api/index.ts`)
-- **IA:** Google Gemini API (`@google/genai`) con reintentos, respaldo automático entre modelos y manejo amigable de errores
-- **Audio:** Web Speech API (síntesis US/UK con velocidad normal/lenta) y MediaRecorder API
+- **Backend / API:** Express modular en `server/` con punto de entrada único serverless para Vercel (`/api/index.ts`)
+- **IA:** Google Gemini API (`@google/genai`) con reintentos, respaldo automático entre modelos, caché local para diccionario/lecturas y manejo amigable de errores
+- **Audio:** Web Speech API (selección inteligente de voces naturales US/UK en móvil/escritorio con velocidad normal/lenta) y MediaRecorder API
 
 ---
 

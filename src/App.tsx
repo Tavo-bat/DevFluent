@@ -9,7 +9,7 @@ import { ReviewView } from './components/ReviewView';
 import { RoadmapView } from './components/RoadmapView';
 import { SettingsView } from './components/SettingsView';
 import { useAppProgress } from './hooks/useAppProgress';
-import type { NavSection, PendingVoiceItem, PracticeTab } from './types';
+import type { CurriculumTopic, NavSection, PendingVoiceItem, PracticeTab } from './types';
 
 export default function App() {
   const {
@@ -37,9 +37,11 @@ export default function App() {
   const [practiceTab, setPracticeTab] = useState<PracticeTab>('vocabulary');
   const [mobilePracticeLabOpen, setMobilePracticeLabOpen] = useState(false);
   const [queuedVoiceItem, setQueuedVoiceItem] = useState<PendingVoiceItem | null>(null);
+  const [selectedGrammarTopic, setSelectedGrammarTopic] = useState<CurriculumTopic | null>(null);
   const [showPlacement, setShowPlacement] = useState(false);
   const [showQuickSession, setShowQuickSession] = useState(false);
   const [showDictionary, setShowDictionary] = useState(false);
+  const [dictionaryInitialQuery, setDictionaryInitialQuery] = useState<string | null>(null);
 
   useEffect(() => {
     const handleShortcut = (e: KeyboardEvent) => {
@@ -67,6 +69,14 @@ export default function App() {
     [state.voiceQueue]
   );
 
+  const handleOpenDictionaryWithQuery = (query: string) => {
+    const clean = query.trim();
+    if (clean) {
+      setDictionaryInitialQuery(clean);
+    }
+    setShowDictionary(true);
+  };
+
   const handleNavigate = (section: NavSection, tab?: PracticeTab) => {
     setActiveSection(section);
     if (tab) {
@@ -79,6 +89,14 @@ export default function App() {
     } else {
       setMobilePracticeLabOpen(false);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handlePracticeTopicFromRoadmap = (topic: CurriculumTopic) => {
+    setSelectedGrammarTopic(topic);
+    setPracticeTab('grammar');
+    setMobilePracticeLabOpen(true);
+    setActiveSection('practice');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -129,6 +147,7 @@ export default function App() {
           topicScores={state.topicScores}
           recentPrompts={state.recentPrompts}
           onStartPlacementTest={() => setShowPlacement(true)}
+          onPracticeTopic={handlePracticeTopicFromRoadmap}
           onRecordTopicValidation={recordTopicValidation}
           onLogErrors={logErrors}
         />
@@ -143,6 +162,9 @@ export default function App() {
           state={state}
           queuedVoiceItem={queuedVoiceItem}
           onClearQueuedVoiceItem={() => setQueuedVoiceItem(null)}
+          selectedGrammarTopic={selectedGrammarTopic}
+          onClearSelectedGrammarTopic={() => setSelectedGrammarTopic(null)}
+          onOpenDictionary={handleOpenDictionaryWithQuery}
           onChangeContext={setContextMode}
           onChangeLevel={(lvl) => setLevel(lvl)}
           onChangeAccent={(accent) => updatePreferences({ accent })}
@@ -216,6 +238,8 @@ export default function App() {
       <DictionaryModal
         isOpen={showDictionary}
         onClose={() => setShowDictionary(false)}
+        initialQuery={dictionaryInitialQuery}
+        onConsumeInitialQuery={() => setDictionaryInitialQuery(null)}
         userLevel={state.currentLevel}
         contextMode={state.preferences.contextMode}
         accent={state.preferences.accent}

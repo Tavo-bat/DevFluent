@@ -10,11 +10,29 @@ export type SpeechSpeed = 'normal' | 'slow';
 
 export type NavSection = 'dashboard' | 'roadmap' | 'practice' | 'review' | 'settings';
 
-export type PracticeTab = 'vocabulary' | 'listening' | 'pronunciation' | 'writing' | 'grammar' | 'roleplay';
+export type PracticeTab =
+  | 'vocabulary'
+  | 'reading'
+  | 'listening'
+  | 'pronunciation'
+  | 'writing'
+  | 'grammar'
+  | 'roleplay';
+
+export type CuratedLinkType = 'Teoría' | 'Ejercicios' | 'Audio/Video';
+
+export type CuratedLinkSource =
+  | 'Perfect English Grammar'
+  | 'Test-English'
+  | 'Cambridge Grammar'
+  | 'Cambridge Dictionary'
+  | 'British Council'
+  | 'BBC Learning English';
 
 export interface CuratedLink {
+  type: CuratedLinkType;
   label: string;
-  source: 'British Council' | 'BBC Learning English' | 'Perfect English Grammar' | 'Cambridge Dictionary';
+  source: CuratedLinkSource;
   url: string;
 }
 
@@ -26,6 +44,8 @@ export interface CurriculumTopic {
   category: string;
   quickRuleEs: string;
   chunkTipEs: string;
+  formulaEs: string;
+  commonMistakeEs: string;
   everydayExample: {
     en: string;
     es: string;
@@ -132,12 +152,13 @@ export interface GeneratedVocabWord {
   id: string;
   word: string;
   phonetic: string;
+  pronunciationGuideEs?: string;
   partOfSpeechEs: string;
   meaningEs: string;
   usageNoteEs: string;
   exampleEn: string;
   exampleEs: string;
-  category: 'everyday' | 'tech' | 'phrasal' | 'connectors';
+  category: 'everyday' | 'tech' | 'phrasal' | 'connectors' | 'traps';
 }
 
 export interface QuizQuestion {
@@ -366,4 +387,33 @@ export interface DictionaryEntry {
   wordFamily: DictionaryWordFamilyItem[];
   related: DictionaryRelatedItem[];
 }
+
+export interface ReadingQuestion {
+  id: string;
+  questionEs: string;
+  options: string[];
+  correctOption: string;
+  explanationEs: string;
+}
+
+export interface ReadingKeyExpression {
+  en: string;
+  es: string;
+  noteEs: string;
+}
+
+export interface ReadingPassage {
+  id: string;
+  level: CEFRLevel;
+  context: ContextMode;
+  formatLabelEs: string;
+  titleEs: string;
+  authorOrSourceEs: string;
+  bodyEn: string;
+  translationEs: string;
+  questions: ReadingQuestion[];
+  keyExpressions: ReadingKeyExpression[];
+  isAiGenerated?: boolean;
+}
+
 

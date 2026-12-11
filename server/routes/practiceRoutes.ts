@@ -262,7 +262,7 @@ ${avoidBlock}`;
       } = req.body as {
         level?: string;
         contextMode?: ContextMode;
-        category?: 'all' | 'everyday' | 'tech' | 'phrasal' | 'connectors';
+        category?: 'all' | 'everyday' | 'tech' | 'phrasal' | 'connectors' | 'traps';
         excludeWords?: string[];
       };
 
@@ -275,7 +275,9 @@ ${avoidBlock}`;
               ? 'Enfócate en phrasal verbs de altísima frecuencia tanto cotidianos como técnicos.'
               : category === 'connectors'
                 ? 'Enfócate en conectores y marcadores del discurso para unir ideas con naturalidad.'
-                : 'Combina palabras útiles, expresiones cotidianas, phrasal verbs y conectores según el enfoque activo.';
+                : category === 'traps'
+                  ? 'Enfócate en falsos amigos reales y confusiones clásicas de hispanohablantes (trampas del español) explicando brevemente el error común.'
+                  : 'Combina palabras útiles, expresiones cotidianas, phrasal verbs y conectores según el enfoque activo.';
 
       const avoidBlock =
         excludeWords.length > 0
@@ -290,13 +292,14 @@ ${buildContextPrompt(contextMode)}`;
 ${categoryHint}
 Cada palabra debe incluir:
 - word: la palabra o expresión en inglés (1 a 4 palabras).
-- phonetic: transcripción fonética aproximada (IPA) para orientar la pronunciación.
+- phonetic: transcripción fonética IPA real.
+- pronunciationGuideEs: guía breve de pronunciación aproximada para hispanohablantes fiel al IPA (ej. "ÁK-chu-a-li").
 - partOfSpeechEs: categoría gramatical en español (ej. Verbo, Sustantivo, Adjetivo, Phrasal verb, Conector, Expresión).
 - meaningEs: significado claro y directo en español.
 - usageNoteEs: 1 frase breve en español explicando cuándo usarla o advirtiendo si hay un falso amigo común.
 - exampleEn: 1 oración real y natural en inglés que use EXACTAMENTE esa palabra/expresión.
 - exampleEs: traducción natural al español de exampleEn.
-- category: exactamente "everyday", "tech", "phrasal" o "connectors".
+- category: exactamente "everyday", "tech", "phrasal", "connectors" o "traps".
 ${avoidBlock}`;
 
       const schema = {
@@ -310,17 +313,19 @@ ${avoidBlock}`;
                 id: { type: Type.STRING },
                 word: { type: Type.STRING },
                 phonetic: { type: Type.STRING },
+                pronunciationGuideEs: { type: Type.STRING },
                 partOfSpeechEs: { type: Type.STRING },
                 meaningEs: { type: Type.STRING },
                 usageNoteEs: { type: Type.STRING },
                 exampleEn: { type: Type.STRING },
                 exampleEs: { type: Type.STRING },
-                category: { type: Type.STRING, description: 'everyday | tech | phrasal | connectors' },
+                category: { type: Type.STRING, description: 'everyday | tech | phrasal | connectors | traps' },
               },
               required: [
                 'id',
                 'word',
                 'phonetic',
+                'pronunciationGuideEs',
                 'partOfSpeechEs',
                 'meaningEs',
                 'usageNoteEs',

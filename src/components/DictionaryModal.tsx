@@ -36,6 +36,8 @@ import type {
 interface DictionaryModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialQuery?: string | null;
+  onConsumeInitialQuery?: () => void;
   userLevel: CEFRLevel;
   contextMode: ContextMode;
   accent: AccentPreference;
@@ -93,6 +95,8 @@ function extractSearchableRelatedTerm(rawTerm: string, currentTerm: string): str
 export const DictionaryModal: React.FC<DictionaryModalProps> = ({
   isOpen,
   onClose,
+  initialQuery,
+  onConsumeInitialQuery,
   userLevel,
   contextMode,
   accent,
@@ -211,6 +215,14 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({
     },
     [contextMode, refreshHistory, userLevel]
   );
+
+  useEffect(() => {
+    if (isOpen && initialQuery && initialQuery.trim()) {
+      const target = initialQuery.trim();
+      onConsumeInitialQuery?.();
+      void runSearch(target);
+    }
+  }, [initialQuery, isOpen, onConsumeInitialQuery, runSearch]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -588,35 +600,33 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({
                         { label: 'Base', value: entry.forms.base, audio: false },
                         { label: 'Pasado', value: entry.forms.past, audio: true },
                         { label: 'Participio', value: entry.forms.participle, audio: true },
-                        { label: 'Gerundio', value: entry.forms.gerund, audio: false },
+                        { label: 'Gerundio (-ing)', value: entry.forms.gerund, audio: false },
                         { label: '3ª persona', value: entry.forms.thirdPerson, audio: false },
-                      ]
-                        .filter((f) => f.value)
-                        .map((item) => (
-                          <div
-                            key={item.label}
-                            className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-2.5 flex flex-col justify-between gap-1"
-                          >
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                              {item.label}
+                      ].map((item) => (
+                        <div
+                          key={item.label}
+                          className="rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-2.5 flex flex-col justify-between gap-1"
+                        >
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {item.label}
+                          </span>
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-sm font-semibold text-slate-900 dark:text-white break-words">
+                              {item.value || '—'}
                             </span>
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="text-sm font-semibold text-slate-900 dark:text-white break-words">
-                                {item.value}
-                              </span>
-                              {item.audio && (
-                                <button
-                                  type="button"
-                                  onClick={() => speakEnglish(item.value, accent, speechSpeed)}
-                                  aria-label={`Escuchar ${item.value}`}
-                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-100 dark:hover:bg-sky-950/60 shrink-0"
-                                >
-                                  <Volume2 className="w-3.5 h-3.5" />
-                                </button>
-                              )}
-                            </div>
+                            {item.audio && item.value && (
+                              <button
+                                type="button"
+                                onClick={() => speakEnglish(item.value, accent, speechSpeed)}
+                                aria-label={`Escuchar ${item.value}`}
+                                className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-100 dark:hover:bg-sky-950/60 shrink-0"
+                              >
+                                <Volume2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
                           </div>
-                        ))}
+                        </div>
+                      ))}
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">

@@ -3,6 +3,7 @@ import { MODEL_FLASH, MODEL_LITE } from './ai/geminiClient.ts';
 import { registerDictionaryRoutes } from './routes/dictionaryRoutes.ts';
 import { registerPlacementRoutes } from './routes/placementRoutes.ts';
 import { registerPracticeRoutes } from './routes/practiceRoutes.ts';
+import { registerReadingRoutes } from './routes/readingRoutes.ts';
 import { registerSkillsRoutes } from './routes/skillsRoutes.ts';
 
 export function createApiApp() {
@@ -23,6 +24,7 @@ export function createApiApp() {
   registerDictionaryRoutes(app);
   registerPlacementRoutes(app);
   registerPracticeRoutes(app);
+  registerReadingRoutes(app);
   registerSkillsRoutes(app);
 
   return app;

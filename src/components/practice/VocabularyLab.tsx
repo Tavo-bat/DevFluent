@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   BookmarkPlus,
   BookOpen,
   Check,
@@ -7,12 +8,18 @@ import {
   Dumbbell,
   Loader2,
   RotateCcw,
+  Search,
   Sparkles,
   Volume2,
   XCircle,
 } from 'lucide-react';
 import { CEFR_LEVELS } from '../../data/curriculum';
-import { CURATED_VOCABULARY, VOCAB_CATEGORIES, type VocabItem } from '../../data/vocabulary';
+import {
+  CURATED_VOCABULARY,
+  VOCAB_CATEGORIES,
+  type VocabCategory,
+  type VocabItem,
+} from '../../data/vocabulary';
 import { aiApi } from '../../services/api';
 import { speakEnglish } from '../../services/speech';
 import type {
@@ -24,7 +31,7 @@ import type {
   SpeechSpeed,
 } from '../../types';
 
-export type VocabCategoryFilter = 'all' | 'everyday' | 'tech' | 'phrasal' | 'connectors';
+export type VocabCategoryFilter = 'all' | VocabCategory;
 
 interface VocabularyLabProps {
   level: CEFRLevel;
@@ -38,6 +45,7 @@ interface VocabularyLabProps {
   speechSpeed: SpeechSpeed;
   learnedWords: string[];
   savedFlashcardFronts: string[];
+  onOpenDictionary?: (query: string) => void;
   onToggleLearnedWord: (word: string) => void;
   onAddFlashcard: (card: {
     front: string;
@@ -120,6 +128,7 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
   speechSpeed,
   learnedWords,
   savedFlashcardFronts,
+  onOpenDictionary,
   onToggleLearnedWord,
   onAddFlashcard,
   onLogErrors,
@@ -210,6 +219,7 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
         id: w.id || `ai-vocab-${Date.now()}-${idx}`,
         word: w.word,
         phonetic: w.phonetic,
+        pronunciationGuideEs: w.pronunciationGuideEs || '',
         partOfSpeechEs: w.partOfSpeechEs,
         meaningEs: w.meaningEs,
         usageNoteEs: w.usageNoteEs,
@@ -515,7 +525,7 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
                     }`}
                   >
                     <div className="space-y-3">
-                      {/* Header: Word + Audio */}
+                      {/* Header: Word + Dictionary + Audio */}
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-baseline gap-2">
@@ -526,29 +536,61 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
                               {item.phonetic}
                             </span>
                           </div>
+                          {item.pronunciationGuideEs && (
+                            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                              Pronunciación aprox.: <span className="font-semibold">{item.pronunciationGuideEs}</span>
+                            </p>
+                          )}
                           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             {item.partOfSpeechEs} · Nivel {item.level}
+                            {item.category === 'traps' && (
+                              <span className="ml-1.5 text-amber-700 dark:text-amber-400 font-semibold">
+                                · Trampa del español
+                              </span>
+                            )}
                           </p>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => speakEnglish(item.word, accent, speechSpeed)}
-                          aria-label={`Escuchar ${item.word}`}
-                          className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/60 text-sky-600 dark:text-sky-400 inline-flex items-center justify-center shrink-0 transition-colors"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {onOpenDictionary && (
+                            <button
+                              type="button"
+                              onClick={() => onOpenDictionary(item.word)}
+                              aria-label={`Consultar ${item.word} en el diccionario`}
+                              title="Ver ficha completa en el diccionario"
+                              className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/60 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 inline-flex items-center justify-center transition-colors"
+                            >
+                              <Search className="w-4 h-4" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => speakEnglish(item.word.replace(/\s+vs\s+/i, ', '), accent, speechSpeed)}
+                            aria-label={`Escuchar ${item.word}`}
+                            className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-950/60 text-sky-600 dark:text-sky-400 inline-flex items-center justify-center transition-colors"
+                          >
+                            <Volume2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
 
                       {/* Meaning & Usage */}
-                      <div className="space-y-1">
+                      <div className="space-y-1.5">
                         <p className="text-sm font-semibold text-sky-700 dark:text-sky-300">
                           {item.meaningEs}
                         </p>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                          {item.usageNoteEs}
-                        </p>
+                        {item.category === 'traps' ? (
+                          <div className="rounded-lg bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 px-2.5 py-2 flex items-start gap-2">
+                            <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                            <p className="text-xs text-amber-950 dark:text-amber-100 leading-relaxed">
+                              {item.usageNoteEs}
+                            </p>
+                          </div>
+                        ) : (
+                          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            {item.usageNoteEs}
+                          </p>
+                        )}
                       </div>
 
                       {/* Authentic Example */}
