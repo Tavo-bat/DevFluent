@@ -24,8 +24,14 @@ import type {
   SpeechSpeed,
 } from '../../types';
 
+export type VocabCategoryFilter = 'all' | 'everyday' | 'tech' | 'phrasal' | 'connectors';
+
 interface VocabularyLabProps {
   level: CEFRLevel;
+  selectedLevel?: CEFRLevel;
+  onChangeSelectedLevel?: (level: CEFRLevel) => void;
+  category?: VocabCategoryFilter;
+  onChangeCategory?: (category: VocabCategoryFilter) => void;
   contextMode: ContextMode;
   silentMode: boolean;
   accent: AccentPreference;
@@ -52,7 +58,6 @@ interface VocabularyLabProps {
   onSessionComplete: (prompts: string[]) => void;
 }
 
-type VocabCategoryFilter = 'all' | 'everyday' | 'tech' | 'phrasal' | 'connectors';
 type DrillType = 'context_choice' | 'meaning_choice' | 'write_word';
 
 interface VocabDrillItem {
@@ -105,6 +110,10 @@ function normalizeAnswer(val: string): string {
 
 export const VocabularyLab: React.FC<VocabularyLabProps> = ({
   level,
+  selectedLevel: controlledLevel,
+  onChangeSelectedLevel,
+  category: controlledCategory,
+  onChangeCategory,
   contextMode,
   silentMode,
   accent,
@@ -117,8 +126,18 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
   onSessionComplete,
 }) => {
   const [mode, setMode] = useState<'learn' | 'practice'>('learn');
-  const [selectedLevel, setSelectedLevel] = useState<CEFRLevel>(level);
-  const [category, setCategory] = useState<VocabCategoryFilter>('all');
+  const [internalLevel, setInternalLevel] = useState<CEFRLevel>(level);
+  const [internalCategory, setInternalCategory] = useState<VocabCategoryFilter>('all');
+  const selectedLevel = controlledLevel ?? internalLevel;
+  const setSelectedLevel = (next: CEFRLevel) => {
+    setInternalLevel(next);
+    onChangeSelectedLevel?.(next);
+  };
+  const category = controlledCategory ?? internalCategory;
+  const setCategory = (next: VocabCategoryFilter) => {
+    setInternalCategory(next);
+    onChangeCategory?.(next);
+  };
   const [aiWords, setAiWords] = useState<VocabItem[]>([]);
   const [loadingAi, setLoadingAi] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -335,15 +354,15 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
   const missedWords = drillResults.filter((r) => !r.isCorrect);
 
   return (
-    <div className="space-y-6">
-      {/* Top Mode & Controls Bar */}
-      <div className="rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+    <div className="space-y-4 md:space-y-6">
+      {/* Top Mode & Controls Bar (compact on mobile so cards appear immediately) */}
+      <div className="rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-3 md:p-5 space-y-3 md:space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 md:gap-4">
+          <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
             <button
               type="button"
               onClick={() => setMode('learn')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all min-h-[40px] ${
+              className={`inline-flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-semibold transition-all min-h-[38px] md:min-h-[40px] ${
                 mode === 'learn'
                   ? 'bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -361,7 +380,7 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
                   setMode('practice');
                 }
               }}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all min-h-[40px] ${
+              className={`inline-flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-semibold transition-all min-h-[38px] md:min-h-[40px] ${
                 mode === 'practice'
                   ? 'bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -373,8 +392,8 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Level Picker */}
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            {/* Level Picker (Desktop; tucked into collapsible Filtros drawer on mobile) */}
+            <div className="hidden md:inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
               {CEFR_LEVELS.map(({ level: lvl }) => (
                 <button
                   key={lvl}
@@ -399,7 +418,7 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
                 type="button"
                 disabled={loadingAi}
                 onClick={handleGenerateMore}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition-colors min-h-[40px] disabled:opacity-60 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition-colors min-h-[38px] md:min-h-[40px] disabled:opacity-60 whitespace-nowrap"
               >
                 {loadingAi ? (
                   <>
@@ -409,7 +428,8 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>Nuevas palabras</span>
+                    <span>Nuevas</span>
+                    <span className="hidden sm:inline">palabras</span>
                   </>
                 )}
               </button>
@@ -417,9 +437,9 @@ export const VocabularyLab: React.FC<VocabularyLabProps> = ({
           </div>
         </div>
 
-        {/* Category Filter (Learn mode) */}
+        {/* Category Filter (Desktop Learn mode; tucked into collapsible Filtros drawer on mobile) */}
         {mode === 'learn' && (
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+          <div className="hidden md:flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800/80">
             <div className="flex flex-wrap gap-1.5">
               {VOCAB_CATEGORIES.map((cat) => (
                 <button

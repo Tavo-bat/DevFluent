@@ -3,6 +3,8 @@ import {
   BookmarkPlus,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Eye,
   Mic,
   Plus,
@@ -80,6 +82,7 @@ export const ReviewView: React.FC<ReviewViewProps> = ({
   const [flipped, setFlipped] = useState(false);
   const [practiceAllMode, setPracticeAllMode] = useState(false);
   const [practiceAllIdx, setPracticeAllIdx] = useState(0);
+  const [showFullDeck, setShowFullDeck] = useState(false);
 
   // New card form
   const [showAddForm, setShowAddForm] = useState(false);
@@ -344,57 +347,82 @@ export const ReviewView: React.FC<ReviewViewProps> = ({
             </div>
           )}
 
-          {/* Deck Overview */}
+          {/* Deck Overview — collapsed by default while user has an active flashcard session to avoid spoilers */}
           <div className="rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                Todas tus tarjetas ({srsCards.length})
-              </h3>
-              {practiceAllMode && (
+            {activeCard ? (
+              <div className="px-5 py-3.5 flex items-center justify-between gap-3">
                 <button
                   type="button"
-                  onClick={() => setPracticeAllMode(false)}
-                  className="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline"
+                  aria-expanded={showFullDeck}
+                  onClick={() => setShowFullDeck((v) => !v)}
+                  className="flex-1 flex items-center justify-between gap-3 text-left min-h-[36px] text-sm font-semibold text-slate-800 dark:text-slate-100 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
                 >
-                  Volver solo a pendientes
+                  <span>
+                    {showFullDeck
+                      ? `Ocultar mazo completo (${srsCards.length})`
+                      : `Ver mazo completo (${srsCards.length})`}
+                  </span>
+                  {showFullDeck ? (
+                    <ChevronUp className="w-4 h-4 shrink-0 text-slate-400" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0 text-slate-400" />
+                  )}
                 </button>
-              )}
-            </div>
-            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-              {srsCards.map((card) => (
-                <li
-                  key={card.id}
-                  className="px-5 py-3.5 flex items-center justify-between gap-3"
-                >
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
-                      {card.front}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      {card.back} · Próximo repaso: {formatNextReview(card.nextReviewAt)}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => speakEnglish(card.front, accent, speechSpeed)}
-                      aria-label="Escuchar"
-                      className="p-2 rounded-lg text-slate-500 hover:text-sky-600 dark:hover:text-sky-400"
-                    >
-                      <Volume2 className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onDeleteCard(card.id)}
-                      aria-label="Eliminar tarjeta"
-                      className="p-2 rounded-lg text-slate-400 hover:text-rose-500"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                {practiceAllMode && (
+                  <button
+                    type="button"
+                    onClick={() => setPracticeAllMode(false)}
+                    className="text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
+                  >
+                    Solo pendientes
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  Todas tus tarjetas ({srsCards.length})
+                </h3>
+              </div>
+            )}
+
+            {(!activeCard || showFullDeck) && (
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800 border-t border-slate-100 dark:border-slate-800">
+                {srsCards.map((card) => (
+                  <li
+                    key={card.id}
+                    className="px-5 py-3.5 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                        {card.front}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                        {card.back} · Próximo repaso: {formatNextReview(card.nextReviewAt)}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => speakEnglish(card.front, accent, speechSpeed)}
+                        aria-label="Escuchar"
+                        className="p-2 rounded-lg text-slate-500 hover:text-sky-600 dark:hover:text-sky-400"
+                      >
+                        <Volume2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteCard(card.id)}
+                        aria-label="Eliminar tarjeta"
+                        className="p-2 rounded-lg text-slate-400 hover:text-rose-500"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       )}

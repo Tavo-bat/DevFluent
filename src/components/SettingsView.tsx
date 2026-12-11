@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   Download,
@@ -8,6 +8,11 @@ import {
   Upload,
 } from 'lucide-react';
 import { CEFR_LEVELS } from '../data/curriculum';
+import {
+  getDetectedEnglishVoicesInfo,
+  subscribeVoicesChanged,
+  type DetectedEnglishVoicesInfo,
+} from '../services/speech';
 import { validateImportedProgress } from '../services/storage';
 import type { CEFRLevel, ContextMode, UserPreferences, UserProgressState } from '../types';
 import { ContextSelector } from './ContextSelector';
@@ -31,6 +36,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [voicesInfo, setVoicesInfo] = useState<DetectedEnglishVoicesInfo>(() =>
+    getDetectedEnglishVoicesInfo()
+  );
+
+  useEffect(() => {
+    setVoicesInfo(getDetectedEnglishVoicesInfo());
+    return subscribeVoicesChanged(() => {
+      setVoicesInfo(getDetectedEnglishVoicesInfo());
+    });
+  }, []);
 
   const handleExport = () => {
     const payload = JSON.stringify(state, null, 2);
@@ -225,39 +240,55 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {/* Accent */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <div>
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                Acento de voz
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Se aplica al escuchar ejemplos, tarjetas y conversaciones.
-              </p>
+          <div className="space-y-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  Acento de voz
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Se aplica al escuchar ejemplos, diccionario, tarjetas y conversaciones.
+                </p>
+              </div>
+              <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <button
+                  type="button"
+                  onClick={() => onUpdatePreferences({ accent: 'en-US' })}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[36px] ${
+                    state.preferences.accent === 'en-US'
+                      ? 'bg-white dark:bg-slate-950 text-sky-700 dark:text-sky-400 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  Inglés US
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onUpdatePreferences({ accent: 'en-GB' })}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[36px] ${
+                    state.preferences.accent === 'en-GB'
+                      ? 'bg-white dark:bg-slate-950 text-sky-700 dark:text-sky-400 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400'
+                  }`}
+                >
+                  Inglés UK
+                </button>
+              </div>
             </div>
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <button
-                type="button"
-                onClick={() => onUpdatePreferences({ accent: 'en-US' })}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[36px] ${
-                  state.preferences.accent === 'en-US'
-                    ? 'bg-white dark:bg-slate-950 text-sky-700 dark:text-sky-400 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                Inglés US
-              </button>
-              <button
-                type="button"
-                onClick={() => onUpdatePreferences({ accent: 'en-GB' })}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold min-h-[36px] ${
-                  state.preferences.accent === 'en-GB'
-                    ? 'bg-white dark:bg-slate-950 text-sky-700 dark:text-sky-400 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                Inglés UK
-              </button>
-            </div>
+
+            {voicesInfo.supported && (
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                {voicesInfo.usVoiceName && voicesInfo.gbVoiceName
+                  ? `Voces nativas detectadas en este dispositivo: US (${voicesInfo.usVoiceName}) · UK (${voicesInfo.gbVoiceName}).`
+                  : voicesInfo.usVoiceName
+                    ? `Voz detectada: inglés US (${voicesInfo.usVoiceName}). Si eliges UK, se usará la mejor voz en inglés disponible.`
+                    : voicesInfo.gbVoiceName
+                      ? `Voz detectada: inglés UK (${voicesInfo.gbVoiceName}). Si eliges US, se usará la mejor voz en inglés disponible.`
+                      : voicesInfo.fallbackVoiceName
+                        ? `Voz en inglés detectada: ${voicesInfo.fallbackVoiceName}.`
+                        : 'Tu navegador cargará la voz en inglés del sistema automáticamente al reproducir audio.'}
+              </p>
+            )}
           </div>
 
           {/* Speed */}
@@ -288,7 +319,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                Lenta (0.72x)
+                Lenta (0.75x)
               </button>
             </div>
           </div>
@@ -333,7 +364,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               Añade DevFluent a la pantalla de inicio de tu celular o escritorio.
             </p>
           </div>
-          <PWAInstallButton />
+          <PWAInstallButton showStatusFallback />
         </div>
 
         <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">

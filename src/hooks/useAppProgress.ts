@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
+import { getInitialSRSCards } from '../data/curriculum';
 import {
   computeUpdatedStreak,
   getDefaultState,
+  isUntouchedSeedDeck,
   loadProgress,
   saveProgress,
   scheduleSRSCard,
@@ -75,6 +77,9 @@ export function useAppProgress() {
       currentLevel: level,
       placementCompleted: true,
       placementSummaryEs: summaryEs ?? prev.placementSummaryEs,
+      srsCards: isUntouchedSeedDeck(prev.srsCards)
+        ? getInitialSRSCards(level, true)
+        : prev.srsCards,
     }));
   }, []);
 

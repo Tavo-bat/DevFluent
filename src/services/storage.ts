@@ -1,7 +1,18 @@
-import { INITIAL_SRS_CARDS } from '../data/curriculum';
+import { getInitialSRSCards } from '../data/curriculum';
 import type { SRSCard, UserProgressState } from '../types';
 
 const STORAGE_KEY = 'devfluent_progress_v1';
+
+export function isUntouchedSeedDeck(cards: SRSCard[]): boolean {
+  if (!Array.isArray(cards) || cards.length === 0) return false;
+  return cards.every(
+    (card) =>
+      card.source === 'curated' &&
+      card.id.startsWith('seed-') &&
+      card.repetitions === 0 &&
+      !card.lastReviewedAt
+  );
+}
 
 export function getTodayISO(): string {
   const now = new Date();
@@ -23,7 +34,7 @@ export function getDefaultState(): UserProgressState {
     lastActiveDate: null,
     sessionsCompleted: 0,
     errorJournal: [],
-    srsCards: INITIAL_SRS_CARDS,
+    srsCards: getInitialSRSCards('A1', false),
     voiceQueue: [],
     recentPrompts: [],
     preferences: {
@@ -53,6 +64,18 @@ export function loadProgress(): UserProgressState {
         ? 'A1'
         : parsed.currentLevel || defaults.currentLevel;
 
+    let resolvedSrsCards: SRSCard[];
+    if (Array.isArray(parsed.srsCards) && parsed.srsCards.length > 0) {
+      // If user has never touched/reviewed/customized the starter seed deck and is unset or A1, align starter cards to A1
+      if ((!placementCompleted || resolvedLevel === 'A1') && isUntouchedSeedDeck(parsed.srsCards)) {
+        resolvedSrsCards = getInitialSRSCards('A1', placementCompleted);
+      } else {
+        resolvedSrsCards = parsed.srsCards;
+      }
+    } else {
+      resolvedSrsCards = getInitialSRSCards(resolvedLevel, placementCompleted);
+    }
+
     return {
       ...defaults,
       ...parsed,
@@ -62,7 +85,7 @@ export function loadProgress(): UserProgressState {
         ...defaults.preferences,
         ...(parsed.preferences || {}),
       },
-      srsCards: Array.isArray(parsed.srsCards) && parsed.srsCards.length > 0 ? parsed.srsCards : defaults.srsCards,
+      srsCards: resolvedSrsCards,
       errorJournal: Array.isArray(parsed.errorJournal) ? parsed.errorJournal : [],
       voiceQueue: Array.isArray(parsed.voiceQueue) ? parsed.voiceQueue : [],
       masteredTopicIds,

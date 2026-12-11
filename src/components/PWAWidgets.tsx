@@ -1,12 +1,23 @@
 import React, { useState } from 'react';
-import { Download, Share, WifiOff, X } from 'lucide-react';
+import { CheckCircle2, Download, Share, WifiOff, X } from 'lucide-react';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWA';
 
-export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
+export const PWAInstallButton: React.FC<{
+  compact?: boolean;
+  showStatusFallback?: boolean;
+}> = ({ compact = false, showStatusFallback = false }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
-  if (isInstalled) return null;
+  if (isInstalled) {
+    if (!showStatusFallback) return null;
+    return (
+      <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
+        <CheckCircle2 className="w-4 h-4 shrink-0" />
+        <span>App instalada</span>
+      </span>
+    );
+  }
 
   if (isInstallable) {
     return (
@@ -75,6 +86,15 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
           </div>
         )}
       </>
+    );
+  }
+
+  if (showStatusFallback) {
+    return (
+      <p className="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5">
+        Abre el menú del navegador (⋮) y elige <strong>Instalar aplicación</strong> o{' '}
+        <strong>Añadir a pantalla de inicio</strong>.
+      </p>
     );
   }
 

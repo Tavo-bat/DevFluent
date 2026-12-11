@@ -295,3 +295,75 @@ export interface ListeningExercise {
   questions: ListeningQuestion[];
   keyExpressions: ListeningKeyExpression[];
 }
+
+export type DictionaryFocus = 'mixed' | 'daily' | 'tech';
+
+export type DictionaryRegister = 'cotidiano' | 'tech' | 'formal' | 'informal';
+
+export type DictionaryForms =
+  | {
+      type: 'verb';
+      isIrregular: boolean;
+      base: string;
+      past: string;
+      participle: string;
+      gerund: string;
+      thirdPerson: string;
+    }
+  | {
+      type: 'other';
+      items: Array<{ label: string; value: string }>;
+    };
+
+export interface DictionarySense {
+  meaningEs: string;
+  nuance: string;
+  register: DictionaryRegister;
+  exampleEn: string;
+  exampleEs: string;
+}
+
+export interface DictionaryExamplePair {
+  en: string;
+  es: string;
+}
+
+export interface DictionaryCollocation {
+  phrase: string;
+  meaningEs: string;
+}
+
+export interface DictionaryWordFamilyItem {
+  word: string;
+  partOfSpeechEs: string;
+  meaningEs: string;
+}
+
+export interface DictionaryRelatedItem {
+  term: string;
+  noteEs: string;
+}
+
+export interface DictionaryEntry {
+  term: string;
+  detectedLang: 'en' | 'es';
+  partOfSpeech: string;
+  cefrLevel: CEFRLevel;
+  ipa: {
+    us: string;
+    uk: string;
+  };
+  pronunciationTip: string;
+  falseFriendAlert: string | null;
+  usagePattern: string | null;
+  forms: DictionaryForms | null;
+  senses: DictionarySense[];
+  examples: {
+    everyday: DictionaryExamplePair;
+    tech: DictionaryExamplePair | null;
+  };
+  collocations: DictionaryCollocation[];
+  wordFamily: DictionaryWordFamilyItem[];
+  related: DictionaryRelatedItem[];
+}
+

@@ -2,6 +2,8 @@ import type {
   AccentPreference,
   CEFRLevel,
   ContextMode,
+  DictionaryEntry,
+  DictionaryFocus,
   GeneratedVocabWord,
   ListeningExercise,
   PlacementEvaluation,
@@ -299,6 +301,18 @@ export const aiApi = {
       '/api/ai/listening/generate',
       params,
       'transcriptEn'
+    );
+  },
+
+  lookupDictionary(params: {
+    query: string;
+    userLevel?: CEFRLevel;
+    focus?: DictionaryFocus;
+  }) {
+    return postJson<DictionaryEntry & { modelUsed: string }>(
+      '/api/dictionary',
+      params,
+      'term'
     );
   },
 };

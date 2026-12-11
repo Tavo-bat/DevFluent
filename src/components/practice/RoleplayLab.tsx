@@ -267,8 +267,8 @@ export const RoleplayLab: React.FC<RoleplayLabProps> = ({
   // SCENARIO SELECTION SCREEN
   if (!activeScenario) {
     return (
-      <div className="space-y-6">
-        <div className="pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="space-y-4 md:space-y-6">
+        <div className="hidden md:block pb-4 border-b border-slate-200 dark:border-slate-800">
           <h2 className="text-base font-semibold font-display text-slate-900 dark:text-white">
             Conversaciones breves
           </h2>

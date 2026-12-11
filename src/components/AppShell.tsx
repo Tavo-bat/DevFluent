@@ -7,6 +7,7 @@ import {
   MicOff,
   Moon,
   Repeat,
+  Search,
   Settings,
   Sun,
 } from 'lucide-react';
@@ -27,6 +28,8 @@ interface AppShellProps {
   placementCompleted: boolean;
   dueSrsCount: number;
   voiceQueueCount: number;
+  hideMobileContextStrip?: boolean;
+  onOpenDictionary: () => void;
   children: React.ReactNode;
 }
 
@@ -39,10 +42,10 @@ const DESKTOP_NAV: Array<{ id: NavSection; label: string; icon: React.ComponentT
 ];
 
 const MOBILE_TABS: Array<{ id: NavSection; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: 'dashboard', label: 'Progreso', icon: LayoutDashboard },
   { id: 'roadmap', label: 'Ruta', icon: Compass },
   { id: 'practice', label: 'Practicar', icon: BookOpen },
   { id: 'review', label: 'Repaso', icon: Repeat },
-  { id: 'dashboard', label: 'Progreso', icon: LayoutDashboard },
 ];
 
 export const AppShell: React.FC<AppShellProps> = ({
@@ -58,6 +61,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   placementCompleted,
   dueSrsCount,
   voiceQueueCount,
+  hideMobileContextStrip = false,
+  onOpenDictionary,
   children,
 }) => {
   return (
@@ -146,15 +151,26 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
           </div>
 
-          {/* Right Global Controls: Silent Mode + Mobile Settings */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right Global Controls: Dictionary + Silent Mode + Mobile Settings */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenDictionary}
+              aria-label="Abrir diccionario"
+              title="Diccionario contextual (Ctrl+K)"
+              className="inline-flex items-center justify-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:border-sky-400/80 dark:hover:border-sky-600 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors min-w-[40px] min-h-[40px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-500"
+            >
+              <Search className="w-4 h-4 shrink-0 text-sky-600 dark:text-sky-400" />
+              <span className="hidden sm:inline">Diccionario</span>
+            </button>
+
             <button
               type="button"
               onClick={onToggleSilentMode}
               role="switch"
               aria-checked={silentMode}
               title="Cambia los ejercicios hablados por escucha y escritura"
-              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all min-h-[40px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-500 ${
+              className={`inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-medium transition-all min-h-[40px] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-500 ${
                 silentMode
                   ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-400 dark:border-amber-600/80 text-amber-800 dark:text-amber-300'
                   : 'bg-slate-100/80 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800'
@@ -165,10 +181,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               ) : (
                 <Mic className="w-4 h-4 shrink-0 text-sky-600 dark:text-sky-400" />
               )}
-              <span className="hidden sm:inline">
-                {silentMode ? 'Modo Silencioso: Activo' : 'Modo Silencioso'}
-              </span>
-              <span className="sm:hidden">{silentMode ? 'Silencioso' : 'Con voz'}</span>
+              <span>{silentMode ? 'Silencioso' : 'Con voz'}</span>
             </button>
 
             <button
@@ -187,12 +200,14 @@ export const AppShell: React.FC<AppShellProps> = ({
         </header>
 
         {/* Mobile Quick Context Strip (non-sticky so mobile sticky cap <= 15%) */}
-        <div className="lg:hidden px-4 pt-3 pb-1 flex items-center justify-between gap-2">
-          <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
-            Enfoque:
-          </span>
-          <ContextSelector value={contextMode} onChange={onChangeContext} compact />
-        </div>
+        {!hideMobileContextStrip && (
+          <div className="lg:hidden px-4 pt-3 pb-1 flex items-center justify-between gap-2">
+            <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              Enfoque:
+            </span>
+            <ContextSelector value={contextMode} onChange={onChangeContext} compact />
+          </div>
+        )}
 
         {/* Scrollable Workspace */}
         <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-24 lg:py-8">
@@ -208,8 +223,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         <div className="grid grid-cols-4 h-16">
           {MOBILE_TABS.map((tab) => {
             const Icon = tab.icon;
-            const isActive =
-              activeSection === tab.id || (tab.id === 'dashboard' && activeSection === 'settings');
+            const isActive = activeSection === tab.id;
             return (
               <button
                 key={tab.id}

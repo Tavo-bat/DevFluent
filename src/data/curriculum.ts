@@ -1244,6 +1244,81 @@ export const CURRICULUM_TOPICS: CurriculumTopic[] = [
   },
 ];
 
+export const INITIAL_SRS_CARDS_A1: SRSCard[] = [
+  {
+    id: 'seed-a1-1',
+    front: 'Could you repeat that?',
+    back: '¿Podrías repetir eso?',
+    example: 'Sorry, the audio cut out. Could you repeat that, please?',
+    level: 'A1',
+    contextTag: 'Mixto',
+    intervalDays: 0,
+    repetitions: 0,
+    nextReviewAt: Date.now() - 1000,
+    source: 'curated',
+  },
+  {
+    id: 'seed-a1-2',
+    front: "I'm working on...",
+    back: 'Estoy trabajando en...',
+    example: "Today I'm working on the login screen for our app.",
+    level: 'A1',
+    contextTag: 'Tech y Software',
+    intervalDays: 0,
+    repetitions: 0,
+    nextReviewAt: Date.now() - 1000,
+    source: 'curated',
+  },
+  {
+    id: 'seed-a1-3',
+    front: 'There is a problem with...',
+    back: 'Hay un problema con...',
+    example: 'There is a problem with my internet connection right now.',
+    level: 'A1',
+    contextTag: 'Mixto',
+    intervalDays: 0,
+    repetitions: 0,
+    nextReviewAt: Date.now() - 1000,
+    source: 'curated',
+  },
+  {
+    id: 'seed-a1-4',
+    front: 'How does this work?',
+    back: '¿Cómo funciona esto?',
+    example: "I'm new to this tool—how does this work?",
+    level: 'A1',
+    contextTag: 'Tech y Software',
+    intervalDays: 0,
+    repetitions: 0,
+    nextReviewAt: Date.now() - 1000,
+    source: 'curated',
+  },
+  {
+    id: 'seed-a1-5',
+    front: "I'm free after...",
+    back: 'Estoy libre después de...',
+    example: "I'm free after 5 p.m. if you want to grab coffee.",
+    level: 'A1',
+    contextTag: 'Cotidiano Real',
+    intervalDays: 0,
+    repetitions: 0,
+    nextReviewAt: Date.now() - 1000,
+    source: 'curated',
+  },
+  {
+    id: 'seed-a1-6',
+    front: "It doesn't work",
+    back: 'No funciona',
+    example: "I clicked the save button, but it doesn't work on my phone.",
+    level: 'A1',
+    contextTag: 'Cotidiano Real',
+    intervalDays: 0,
+    repetitions: 0,
+    nextReviewAt: Date.now() - 1000,
+    source: 'curated',
+  },
+];
+
 export const INITIAL_SRS_CARDS: SRSCard[] = [
   {
     id: 'seed-1',
@@ -1318,6 +1393,12 @@ export const INITIAL_SRS_CARDS: SRSCard[] = [
     source: 'curated',
   },
 ];
+
+export function getInitialSRSCards(level: CEFRLevel, placementCompleted: boolean): SRSCard[] {
+  const source = !placementCompleted || level === 'A1' ? INITIAL_SRS_CARDS_A1 : INITIAL_SRS_CARDS;
+  const now = Date.now() - 1000;
+  return source.map((card) => ({ ...card, nextReviewAt: now }));
+}
 
 export const ROLEPLAY_SCENARIOS: RoleplayScenario[] = [
   {

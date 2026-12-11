@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
 import { DashboardView } from './components/DashboardView';
+import { DictionaryModal } from './components/DictionaryModal';
 import { PlacementTestModal } from './components/PlacementTestModal';
 import { PracticeHubView } from './components/PracticeHubView';
 import { QuickSessionModal } from './components/QuickSessionModal';
@@ -34,24 +35,57 @@ export default function App() {
 
   const [activeSection, setActiveSection] = useState<NavSection>('dashboard');
   const [practiceTab, setPracticeTab] = useState<PracticeTab>('vocabulary');
+  const [mobilePracticeLabOpen, setMobilePracticeLabOpen] = useState(false);
   const [queuedVoiceItem, setQueuedVoiceItem] = useState<PendingVoiceItem | null>(null);
   const [showPlacement, setShowPlacement] = useState(false);
   const [showQuickSession, setShowQuickSession] = useState(false);
+  const [showDictionary, setShowDictionary] = useState(false);
+
+  useEffect(() => {
+    const handleShortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setShowDictionary((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   const dueSrsCount = useMemo(() => {
     const now = Date.now();
     return state.srsCards.filter((c) => c.nextReviewAt <= now).length;
   }, [state.srsCards]);
 
+  const savedFlashcardFronts = useMemo(
+    () => state.srsCards.map((c) => c.front),
+    [state.srsCards]
+  );
+
+  const queuedVoiceSentences = useMemo(
+    () => state.voiceQueue.map((item) => item.sentence),
+    [state.voiceQueue]
+  );
+
   const handleNavigate = (section: NavSection, tab?: PracticeTab) => {
     setActiveSection(section);
-    if (tab) setPracticeTab(tab);
+    if (tab) {
+      setPracticeTab(tab);
+      if (section === 'practice') {
+        setMobilePracticeLabOpen(true);
+      }
+    } else if (section === 'practice') {
+      setMobilePracticeLabOpen(false);
+    } else {
+      setMobilePracticeLabOpen(false);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handlePracticeQueuedVoice = (item: PendingVoiceItem) => {
     setQueuedVoiceItem(item);
     setPracticeTab('pronunciation');
+    setMobilePracticeLabOpen(true);
     setActiveSection('practice');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -70,11 +104,15 @@ export default function App() {
       placementCompleted={state.placementCompleted}
       dueSrsCount={dueSrsCount}
       voiceQueueCount={state.voiceQueue.length}
+      hideMobileContextStrip={activeSection === 'practice' && mobilePracticeLabOpen}
+      onOpenDictionary={() => setShowDictionary(true)}
     >
       {activeSection === 'dashboard' && (
         <DashboardView
           state={state}
           onStartQuickSession={() => setShowQuickSession(true)}
+          onStartPlacementTest={() => setShowPlacement(true)}
+          onSetLevel={(lvl) => setLevel(lvl)}
           onNavigate={handleNavigate}
           onPracticeQueuedVoice={handlePracticeQueuedVoice}
         />
@@ -100,9 +138,13 @@ export default function App() {
         <PracticeHubView
           activeTab={practiceTab}
           onChangeTab={setPracticeTab}
+          mobileLabOpen={mobilePracticeLabOpen}
+          onMobileLabOpenChange={setMobilePracticeLabOpen}
           state={state}
           queuedVoiceItem={queuedVoiceItem}
           onClearQueuedVoiceItem={() => setQueuedVoiceItem(null)}
+          onChangeContext={setContextMode}
+          onChangeLevel={(lvl) => setLevel(lvl)}
           onChangeAccent={(accent) => updatePreferences({ accent })}
           onChangeSpeed={(speechSpeed) => updatePreferences({ speechSpeed })}
           onDeferVoice={addToVoiceQueue}
@@ -170,6 +212,19 @@ export default function App() {
           onComplete={recordSessionCompletion}
         />
       )}
+
+      <DictionaryModal
+        isOpen={showDictionary}
+        onClose={() => setShowDictionary(false)}
+        userLevel={state.currentLevel}
+        contextMode={state.preferences.contextMode}
+        accent={state.preferences.accent}
+        speechSpeed={state.preferences.speechSpeed}
+        savedFlashcardFronts={savedFlashcardFronts}
+        queuedVoiceSentences={queuedVoiceSentences}
+        onAddFlashcard={(card) => addSRSCard({ ...card, source: 'custom' })}
+        onDeferVoice={addToVoiceQueue}
+      />
     </AppShell>
   );
 }
