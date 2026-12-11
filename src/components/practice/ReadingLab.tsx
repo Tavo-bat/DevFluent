@@ -70,6 +70,15 @@ interface ReadingLabProps {
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
+function shuffleArray<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -157,6 +166,7 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
   const [submitted, setSubmitted] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [savedExpressions, setSavedExpressions] = useState<string[]>([]);
+  const [shuffleSeed, setShuffleSeed] = useState(0);
 
   const availableReadings = useMemo(() => {
     const localForLevel = CURATED_READINGS.filter((r) => r.level === effectiveLevel);
@@ -335,7 +345,17 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
   const handleRetryQuiz = () => {
     setSelectedAnswers({});
     setSubmitted(false);
+    setShuffleSeed((s) => s + 1);
   };
+
+  const shuffledOptionsByQuestion = useMemo(() => {
+    const map: Record<string, string[]> = {};
+    if (!activeReading) return map;
+    for (const q of activeReading.questions) {
+      map[q.id] = shuffleArray(q.options);
+    }
+    return map;
+  }, [activeReading?.id, shuffleSeed]);
 
   const isExpressionSaved = (exprEn: string) => {
     const normalized = exprEn.trim().toLowerCase();
@@ -696,91 +716,6 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
               </div>
             )}
 
-            {/* Key Expressions Strip */}
-            {activeReading.keyExpressions.length > 0 && (
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-sky-500" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Expresiones clave del texto
-                  </h3>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {activeReading.keyExpressions.map((expr) => {
-                    const saved = isExpressionSaved(expr.en);
-                    return (
-                      <div
-                        key={expr.en}
-                        className="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-3 flex flex-col justify-between gap-2"
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-2">
-                            <button
-                              type="button"
-                              onClick={() => onOpenDictionary(expr.en)}
-                              className="text-left text-sm font-bold text-sky-700 dark:text-sky-300 hover:underline underline-offset-2 cursor-pointer"
-                            >
-                              {expr.en}
-                            </button>
-                            <div className="flex items-center gap-1 shrink-0">
-                              <button
-                                type="button"
-                                onClick={() => speakEnglish(expr.en, accent, speechSpeed)}
-                                aria-label={`Escuchar ${expr.en}`}
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300 hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
-                              >
-                                <Volume2 className="w-3.5 h-3.5" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => onOpenDictionary(expr.en)}
-                                aria-label={`Abrir ${expr.en} en el diccionario`}
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300 hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
-                              >
-                                <Search className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          </div>
-                          <p className="text-xs font-medium text-slate-700 dark:text-slate-200 mt-0.5">
-                            {expr.es}
-                          </p>
-                          {expr.noteEs && (
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                              {expr.noteEs}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="pt-1">
-                          <button
-                            type="button"
-                            onClick={() => handleSaveExpression(expr)}
-                            disabled={saved}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
-                              saved
-                                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
-                                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400'
-                            }`}
-                          >
-                            {saved ? (
-                              <>
-                                <Check className="w-3 h-3" />
-                                <span>En Repaso</span>
-                              </>
-                            ) : (
-                              <>
-                                <BookmarkPlus className="w-3 h-3" />
-                                <span>Guardar en Repaso</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
           </article>
 
           {/* Comprehension & Inference Questions */}
@@ -829,7 +764,7 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
                     </p>
 
                     <div className="grid grid-cols-1 gap-2">
-                      {q.options.map((opt, optIdx) => {
+                      {(shuffledOptionsByQuestion[q.id] || q.options).map((opt, optIdx) => {
                         const isSelected = chosen === opt;
                         const isCorrectOption = opt === q.correctOption;
 
@@ -935,6 +870,92 @@ export const ReadingLab: React.FC<ReadingLabProps> = ({
               )}
             </div>
           </section>
+
+          {/* Key Expressions Strip (placed after questions so hints aren't spoiled upfront) */}
+          {activeReading.keyExpressions.length > 0 && (
+            <section className="rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-3">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-sky-500" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Expresiones clave del texto
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {activeReading.keyExpressions.map((expr) => {
+                  const saved = isExpressionSaved(expr.en);
+                  return (
+                    <div
+                      key={expr.en}
+                      className="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-3 flex flex-col justify-between gap-2"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => onOpenDictionary(expr.en)}
+                            className="text-left text-sm font-bold text-sky-700 dark:text-sky-300 hover:underline underline-offset-2 cursor-pointer"
+                          >
+                            {expr.en}
+                          </button>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => speakEnglish(expr.en, accent, speechSpeed)}
+                              aria-label={`Escuchar ${expr.en}`}
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300 hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onOpenDictionary(expr.en)}
+                              aria-label={`Abrir ${expr.en} en el diccionario`}
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300 hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
+                            >
+                              <Search className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                        <p className="text-xs font-medium text-slate-700 dark:text-slate-200 mt-0.5">
+                          {expr.es}
+                        </p>
+                        {expr.noteEs && (
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                            {expr.noteEs}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleSaveExpression(expr)}
+                          disabled={saved}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                            saved
+                              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
+                              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-sky-400'
+                          }`}
+                        >
+                          {saved ? (
+                            <>
+                              <Check className="w-3 h-3" />
+                              <span>En Repaso</span>
+                            </>
+                          ) : (
+                            <>
+                              <BookmarkPlus className="w-3 h-3" />
+                              <span>Guardar en Repaso</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
       )}
     </div>
